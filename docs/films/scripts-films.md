@@ -32,21 +32,21 @@ Repères de temps pour chaque film :
 
 ---
 
-## 1. Baarali (stade : pilote, bêta publique ; démonstration sur le produit réel)
+## 1. Djazzi (stade : pilote, bêta publique ; démonstration sur le produit réel)
 
-**Message clé** : Baarali est un assistant IA qui agit pour vous. Il écrit, cherche, crée des
+**Message clé** : Djazzi est un assistant IA qui agit pour vous. Il écrit, cherche, crée des
 médias et mène vos tâches jusqu'au bout, et rien ne part sans votre accord.
 
 | Temps | Image | Voix off |
 | --- | --- | --- |
 | 0:00 | Un bureau : onglets ouverts, un devis à refaire, une vidéo à monter, des e-mails en attente. | Un devis à envoyer. Une affiche pour demain. Une veille sur le prix du cajou. Trois réponses à rédiger. Chaque tâche demande un outil différent, et la journée y passe. |
-| 0:20 | Logo Baarali, puis l'app sur ordinateur. | Baarali est un assistant qui agit. Vous demandez avec vos mots, il s'organise, choisit ses outils et vous rend un travail fini. Chacun a son propre agent, avec sa mémoire et ses fichiers. |
+| 0:20 | Logo Djazzi, puis l'app sur ordinateur. | Djazzi est un assistant qui agit. Vous demandez avec vos mots, il s'organise, choisit ses outils et vous rend un travail fini. Chacun a son propre agent, avec sa mémoire et ses fichiers. |
 | 0:45 | Capture : « Prépare un devis pour Awa Traoré, 40 sacs de ciment, et envoie-le-lui. » L'agent retrouve le contact, rédige le devis en PDF, demande « Envoyer ? ». | Premier usage, le travail de bureau. Il retrouve le client, rédige le devis et vous le montre. Ce message part en votre nom : il attend votre accord. |
 | 1:10 | Capture : une affiche générée, une voix off, une animation Studio Motion exportée. | Deuxième usage, les médias. Une affiche, une voix off, une musique, une annonce animée aux couleurs de votre marque, au prix affiché avant de lancer. |
 | 1:35 | Capture : une tâche planifiée « Veille sur le cajou, chaque lundi » ; une notification de fin. | Troisième usage, le travail en arrière-plan. Les tâches longues continuent quand vous fermez l'app, et il vous prévient à la fin. |
 | 1:55 | Capture : un Espace d'équipe, messages et fichiers partagés. | Et pour l'équipe, des Espaces partagés, où chacun appelle son propre agent. |
-| 2:10 | Plans : une entrepreneure, un créateur, une équipe ; puis la page des forfaits. | Baarali s'adresse aux entrepreneurs et aux PME, aux créateurs et aux équipes. On commence gratuitement, puis à la semaine ou au mois, en francs CFA comme en euros. |
-| 2:35 | L'app sur ordinateur, puis une maquette de l'app téléphone. | Sur l'ordinateur, c'est un poste de travail. Bientôt sur le téléphone, ce sera un agent qui prend les devants et vous demande votre accord. Essayez Baarali sur baarali.com. |
+| 2:10 | Plans : une entrepreneure, un créateur, une équipe ; puis la page des forfaits. | Djazzi s'adresse aux entrepreneurs et aux PME, aux créateurs et aux équipes. On commence gratuitement, puis à la semaine ou au mois, en francs CFA comme en euros. |
+| 2:35 | L'app sur ordinateur, puis une maquette de l'app téléphone. | Sur l'ordinateur, c'est un poste de travail. Bientôt sur le téléphone, ce sera un agent qui prend les devants et vous demande votre accord. Essayez Djazzi sur djazzi.com. |
 ---
 
 ## 2. Sahely (stade : construction, prototype VTC ; démonstration sur le prototype)
@@ -136,7 +136,7 @@ un suivi partagé.
 
 ---
 
-## 7. Baarali Entreprise (stade : construction, en pause ; démonstration sur le produit construit)
+## 7. Djazzi Entreprise (stade : construction, en pause ; démonstration sur le produit construit)
 
 **Message clé** : des agents IA souverains pour les entreprises et les institutions ; les
 données ne quittent jamais leur infrastructure, et chaque action est signée par une personne
@@ -145,19 +145,19 @@ habilitée. À tourner à la reprise du projet.
 | Temps | Image | Voix off |
 | --- | --- | --- |
 | 0:00 | Une salle serveur ; un dossier marqué « confidentiel ». | Les entreprises et les institutions veulent des agents IA branchés sur leurs données. Mais ces données sont sensibles, réglementées, et ne peuvent pas sortir de chez elles. |
-| 0:20 | Logo Baarali Entreprise, noir et blanc ; la console. | Baarali Entreprise construit, déploie et supervise des agents métier chez le client. Un réglage envoie toute l'IA vers un moteur local, jusqu'à l'installation sans connexion. |
+| 0:20 | Logo Djazzi Entreprise, noir et blanc ; la console. | Djazzi Entreprise construit, déploie et supervise des agents métier chez le client. Un réglage envoie toute l'IA vers un moteur local, jusqu'à l'installation sans connexion. |
 | 0:45 | Capture : des documents et des connecteurs (SharePoint, base SQL en lecture seule), une réponse avec citations. | Les agents lisent les documents et les systèmes de l'entreprise, avec des droits stricts, et citent leurs sources. |
 | 1:10 | Capture : l'agent propose un courriel, une personne habilitée signe. | L'agent propose. Une personne habilitée signe. Aucun chemin ne mène de l'agent à l'exécution. |
 | 1:30 | Capture : le même service sur WhatsApp, puis par USSD sur un téléphone à touches. | Les usagers joignent l'agent sur WhatsApp, et même par USSD, depuis un téléphone à touches, sans internet. |
 | 1:50 | Capture : traces, épreuves, disponibilité, coût par modèle. | Tout est supervisé : les traces, les épreuves, la disponibilité mesurée et le coût réel de chaque modèle. |
-| 2:10 | Plans : une entreprise, une banque, une administration. | Baarali Entreprise s'adresse aux grandes entreprises, aux banques, assurances et opérateurs, aux administrations. Une licence par déploiement, avec un contrat de support. |
+| 2:10 | Plans : une entreprise, une banque, une administration. | Djazzi Entreprise s'adresse aux grandes entreprises, aux banques, assurances et opérateurs, aux administrations. Une licence par déploiement, avec un contrat de support. |
 | 2:35 | Retour à la salle serveur, voyant vert. | L'ambition : permettre aux institutions africaines d'adopter l'IA sans renoncer à la maîtrise de leurs données. Demandez une démonstration sur openbaara.com. |
 ---
 
 ## Production
 
 1. **Validation des scripts** (fondateur), puis lecture chronométrée à voix haute.
-2. **Captures** : produit réel pour Baarali et Baarali Entreprise ; maquettes animées dans
+2. **Captures** : produit réel pour Djazzi et Djazzi Entreprise ; maquettes animées dans
    Figma pour les autres, aux couleurs de chaque venture.
 3. **Voix off** : enregistrée, ou générée avec Jelia.
 4. **Montage**, sous-titres français et anglais (.vtt), export 1080p.

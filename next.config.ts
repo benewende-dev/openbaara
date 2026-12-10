@@ -18,7 +18,9 @@ const nextConfig: NextConfig = {
       ["/a-propos", "/societe"],
       ["/contact", "/societe#contact"],
       ["/solutions", "/services"],
-      ["/baarali-labs", "/ventures/baarali-entreprise"],
+      ["/baarali-labs", "/ventures/djazzi-entreprise"],
+      ["/ventures/baarali", "/ventures/djazzi"],
+      ["/ventures/baarali-entreprise", "/ventures/djazzi-entreprise"],
       ["/ventures/outio", "/ventures/jelia"],
     ];
     return moved.flatMap(([from, to]) => [

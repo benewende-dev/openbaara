@@ -39,7 +39,7 @@ Trois éléments rendent ce moment favorable :
 
 ## Ce que cela change pour chaque venture
 
-Chez OpenBaara, une amélioration des paiements construite pour Sahely profite le jour même à ColisGo ; un agent éprouvé chez les PME clientes de Baarali sert ensuite Baarali Entreprise. Chaque nouvelle venture démarre avec ce qui existe déjà, et se concentre sur ce qui la rend unique.
+Chez OpenBaara, une amélioration des paiements construite pour Sahely profite le jour même à ColisGo ; un agent éprouvé chez les PME clientes de Djazzi sert ensuite Djazzi Entreprise. Chaque nouvelle venture démarre avec ce qui existe déjà, et se concentre sur ce qui la rend unique.
 
 ## Pourquoi Abidjan
 
@@ -47,7 +47,7 @@ Abidjan est le premier centre économique de la zone francophone de l'Afrique de
     faq: faq(
       ["Qu'est-ce qu'un studio de ventures ?", "Une structure qui fonde et construit elle-même plusieurs entreprises, en partageant entre elles l'équipe, la technologie et la méthode."],
       ["Quelle différence avec un incubateur ?", "Un incubateur accompagne des projets portés par d'autres. Un studio de ventures conçoit et lance ses propres entreprises, puis les opère."],
-      ["Quelles ventures OpenBaara construit-il ?", "Baarali, Sahely, Jemabi, Nafolia, Jelia, ColisGo et Baarali Entreprise, dans l'IA, la finance, la mobilité, la logistique, la mode et la création."],
+      ["Quelles ventures OpenBaara construit-il ?", "Djazzi, Sahely, Jemabi, Nafolia, Jelia, ColisGo et Djazzi Entreprise, dans l'IA, la finance, la mobilité, la logistique, la mode et la création."],
     ),
   },
   {
@@ -78,7 +78,7 @@ Valider par étapes, c'est aussi accepter qu'une venture n'atteigne pas ses crit
 
 ## Où en sont les ventures
 
-Le stade et l'avancement de chaque venture sont affichés sur sa fiche, relus dans son dépôt : Baarali est en bêta publique, Sahely, Jemabi et ColisGo sont en construction, Baarali Entreprise est construite mais en pause, Nafolia est en conception, Jelia se relance sous sa nouvelle marque. Les dates précises figurent dans le dossier investisseur.`,
+Le stade et l'avancement de chaque venture sont affichés sur sa fiche, relus dans son dépôt : Djazzi est en bêta publique, Sahely, Jemabi et ColisGo sont en construction, Djazzi Entreprise est construite mais en pause, Nafolia est en conception, Jelia se relance sous sa nouvelle marque. Les dates précises figurent dans le dossier investisseur.`,
     faq: faq(
       ["Quelles sont les étapes d'une venture chez OpenBaara ?", "Conception, construction, pilote, lancement et expansion, chacune avec des critères de réussite écrits à l'avance."],
       ["Que se passe-t-il si une venture n'atteint pas ses critères ?", "Elle est réorientée ou arrêtée ; ses moyens vont aux ventures qui progressent et ce qu'elle a construit reste disponible pour le studio."],

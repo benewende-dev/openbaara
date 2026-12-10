@@ -24,8 +24,8 @@ const COPY = {
     proof: "Ce que nous construisons",
     proofP: "Les ventures du studio sont développées par la même équipe que vos projets.",
     allVentures: "Toutes les ventures",
-    kinds: { baarali: "Agents IA et application web", sahely: "Super-app mobile", "baarali-entreprise": "Logiciel souverain pour entreprises" } as Record<string, string>,
-    stacks: { baarali: "WhatsApp, Mobile Money, français", sahely: "iPhone et Android, cartographie, paiement", "baarali-entreprise": "Installation sur site, audit, authentification unique" } as Record<string, string>,
+    kinds: { djazzi: "Agents IA et apps Mac et Windows", sahely: "Super-app mobile", "djazzi-entreprise": "Logiciel souverain pour entreprises" } as Record<string, string>,
+    stacks: { djazzi: "WhatsApp, Mobile Money, français", sahely: "iPhone et Android, cartographie, paiement", "djazzi-entreprise": "Installation sur site, audit, authentification unique" } as Record<string, string>,
     faq: "Questions",
   },
   en: {
@@ -39,8 +39,8 @@ const COPY = {
     proof: "What we are building",
     proofP: "The studio's ventures are developed by the same team as your projects.",
     allVentures: "All ventures",
-    kinds: { baarali: "AI agents and web app", sahely: "Mobile super-app", "baarali-entreprise": "Sovereign enterprise software" } as Record<string, string>,
-    stacks: { baarali: "WhatsApp, Mobile Money, French", sahely: "iPhone and Android, maps, payment", "baarali-entreprise": "On-premises install, audit, single sign-on" } as Record<string, string>,
+    kinds: { djazzi: "AI agents and Mac and Windows apps", sahely: "Mobile super-app", "djazzi-entreprise": "Sovereign enterprise software" } as Record<string, string>,
+    stacks: { djazzi: "WhatsApp, Mobile Money, French", sahely: "iPhone and Android, maps, payment", "djazzi-entreprise": "On-premises install, audit, single sign-on" } as Record<string, string>,
     faq: "Questions",
   },
 };

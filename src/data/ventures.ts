@@ -84,23 +84,24 @@ export function ventureProgress(v: Venture): { pct: number; estimated: boolean }
 
 export const ventures: Venture[] = [
   {
-    slug: "baarali",
-    name: "Baarali",
+    slug: "djazzi",
+    name: "Djazzi",
     color: "#1A6DFF",
     palette: [
-      { hex: "#1A6DFF", name: t("Bleu Baarali", "Baarali blue") },
+      { hex: "#1A6DFF", name: t("Bleu Djazzi", "Djazzi blue") },
       { hex: "#FFFFFF", name: t("Blanc", "White") },
-      { hex: "#18181B", name: t("Anthracite", "Anthracite") },
+      { hex: "#0A0A0A", name: t("Encre", "Ink") },
     ],
+    paletteNote: t("Le D en noir et blanc ; le bleu est la couleur de départ, que chacun change pour la sienne dans l'app.", "The D in black and white; blue is the starting colour, which everyone swaps for their own in the app."),
     film: null,
     category: "ia",
-    site: "baarali.com",
+    site: "djazzi.com",
     stageIdx: 2,
     progress: {
       within: null,
       basis: t(
-        "Bêta publique en accès anticipé : app ordinateur à télécharger, application web et forfaits en ligne. Le lancement commercial suit la création de la société.",
-        "Public beta in early access: downloadable desktop app, web app and plans online. The commercial launch follows the company's incorporation.",
+        "Bêta publique : apps Mac et Windows à télécharger, qui se mettent à jour seules, comptes et forfaits en ligne. Le lancement commercial suit la création de la société.",
+        "Public beta: downloadable Mac and Windows apps that update themselves, accounts and plans online. The commercial launch follows the company's incorporation.",
       ),
     },
     cta: "site",
@@ -113,16 +114,16 @@ export const ventures: Venture[] = [
       "An AI assistant that acts for you: it writes, searches, creates images, videos, voices and music, and sees your tasks through. You approve before anything is sent.",
     ),
     pitch: t(
-      "Chaque personne a son propre agent, sur une machine à elle dans le cloud, avec sa mémoire, ses fichiers et ses outils. Rien à installer ni à configurer : on se connecte, on demande. L'app parle français, ses prix sont en francs CFA comme en euros, ses forfaits sont pensés pour le Mobile Money, et elle tient sur un téléphone modeste.",
-      "Everyone gets their own agent, on a cloud machine of their own, with its memory, files and tools. Nothing to install or configure: sign in and ask. The app speaks French, its prices are in CFA francs as well as euros, its plans are designed for Mobile Money, and it runs on a modest phone.",
+      "Chaque personne a son propre agent, sur une machine à elle dans le cloud, avec sa mémoire, ses fichiers et ses outils. Rien à configurer : on installe l'app, on se connecte, on demande. L'app parle français, ses prix sont en francs CFA comme en euros, et ses forfaits sont pensés pour le Mobile Money.",
+      "Everyone gets their own agent, on a cloud machine of their own, with its memory, files and tools. Nothing to configure: install the app, sign in and ask. The app speaks French, its prices are in CFA francs as well as euros, and its plans are designed for Mobile Money.",
     ),
     problem: t(
       "Les assistants IA les plus connus répondent, mais n'agissent pas ; ils sont pensés ailleurs, facturés en dollars par carte, et la création d'images, de vidéos ou de voix demande encore plusieurs outils séparés.",
       "The best-known AI assistants answer but do not act; they are designed elsewhere, billed in dollars by card, and creating images, videos or voices still takes several separate tools.",
     ),
     answer: t(
-      "Baarali réunit les meilleurs modèles du moment dans un seul assistant qui agit : il s'organise, choisit ses outils, travaille en arrière-plan et rend un travail fini. Tout ce qui part en votre nom attend votre accord.",
-      "Baarali brings today's best models into one assistant that acts: it organises itself, picks its tools, works in the background and hands back finished work. Anything sent in your name waits for your approval.",
+      "Djazzi réunit les meilleurs modèles du moment dans un seul assistant qui agit : il s'organise, choisit ses outils, travaille en arrière-plan et rend un travail fini. Tout ce qui part en votre nom attend votre accord.",
+      "Djazzi brings today's best models into one assistant that acts: it organises itself, picks its tools, works in the background and hands back finished work. Anything sent in your name waits for your approval.",
     ),
     who: [
       i("Entrepreneurs et PME", "Entrepreneurs and small businesses", "Devis, e-mails, relances, recherches et documents : le travail répétitif confié à un agent qui connaît vos clients et vos prix.", "Quotes, emails, reminders, research and documents: repetitive work handed to an agent that knows your customers and prices."),
@@ -134,8 +135,8 @@ export const ventures: Venture[] = [
       "A free plan to start, then weekly (€5) or monthly plans (€20, €100 and €200), in CFA francs at the fixed parity. Images, videos, voices and music are paid in media credits, in packs of €2, €5 and €20. A failed creation is refunded.",
     ),
     edge: t(
-      "Baarali s'appuie sur les briques du studio : agents, paiements locaux, langues. Ses agents, éprouvés chaque jour, servent de socle à Baarali Entreprise.",
-      "Baarali builds on the studio's blocks: agents, local payments, languages. Its agents, proven every day, are the foundation of Baarali Enterprise.",
+      "Djazzi s'appuie sur les briques du studio : agents, paiements locaux, langues. Ses agents, éprouvés chaque jour, servent de socle à Djazzi Entreprise.",
+      "Djazzi builds on the studio's blocks: agents, local payments, languages. Its agents, proven every day, are the foundation of Djazzi Enterprise.",
     ),
     vision: t(
       "Donner à chaque personne et à chaque PME d'Afrique de l'Ouest un collègue numérique qui ne s'arrête pas, puis porter cet assistant au reste du monde.",
@@ -147,23 +148,22 @@ export const ventures: Venture[] = [
       i("Studio Motion", "Studio Motion", "Du motion design aux couleurs de votre marque : annonces animées, logos animés, chiffres clés, sous-titres, en 9:16, 1:1 ou 16:9, exportés en une minute environ.", "Brand-coloured motion design: animated announcements and logos, key figures, subtitles, in 9:16, 1:1 or 16:9, exported in about a minute."),
       i("Tâches en arrière-plan", "Background tasks", "Des agents qui travaillent seuls, chaque matin ou à chaque e-mail reçu, et vous préviennent à la fin.", "Agents that work on their own, every morning or on each incoming email, and tell you when they are done."),
       i("Espaces d'équipe", "Team Spaces", "Le lieu de l'équipe : messages, fichiers partagés, tableaux blancs, avec l'agent de chacun.", "The team's place: messages, shared files, whiteboards, with each person's agent."),
-      i("Mémoire et Apps", "Memory and Apps", "Vos clients, vos prix, vos habitudes restent dans votre espace ; de petits outils de travail se construisent dans Baarali et ont accès à tout l'agent.", "Your customers, prices and habits stay in your space; small work tools are built inside Baarali with access to the whole agent."),
+      i("Mémoire et connecteurs", "Memory and connectors", "Vos clients, vos prix, vos habitudes restent dans votre espace ; Gmail et vos autres outils se branchent à vos agents.", "Your customers, prices and habits stay in your space; Gmail and your other tools plug into your agents."),
     ],
     surfaces: [
-      i("Sur le web et l'ordinateur", "On the web and desktop", "Un poste de travail classique : la conversation, vos fichiers, vos tâches et vos créations, sur Mac, Windows et le navigateur.", "A classic workspace: the conversation, your files, your tasks and your creations, on Mac, Windows and the browser."),
+      i("Sur l'ordinateur", "On the desktop", "Un vrai poste de travail : vos conversations, vos agents, vos fichiers, vos tâches et vos créations, sur Mac et Windows.", "A real workspace: your conversations, your agents, your files, your tasks and your creations, on Mac and Windows."),
       i("Sur le téléphone (bientôt)", "On the phone (coming soon)", "Un agent qui prend les devants : il fait remonter ce qui demande votre attention (messages, agenda, relances), mène les tâches seul sur sa machine dans le cloud, même téléphone éteint, et vous demande votre accord avant d'envoyer, de payer ou de signer.", "An agent that takes the initiative: it surfaces what needs your attention (messages, calendar, follow-ups), carries out tasks on its own cloud machine even when your phone is off, and asks for your approval before sending, paying or signing."),
     ],
     today: [
-      t("Site et application web en ligne (baarali.com, app.baarali.com)", "Website and web app online (baarali.com, app.baarali.com)"),
-      t("App ordinateur pour Mac et Windows, en bêta", "Desktop app for Mac and Windows, in beta"),
+      t("Site, comptes et forfaits en ligne (djazzi.com)", "Website, accounts and plans online (djazzi.com)"),
+      t("Apps Mac et Windows en bêta, avec mise à jour automatique", "Mac and Windows apps in beta, with automatic updates"),
       t("Un agent par personne dans le cloud, avec mémoire et fichiers", "One agent per person in the cloud, with memory and files"),
-      t("Médias, Studio Motion, tâches planifiées, Espaces et Apps", "Media, Studio Motion, scheduled tasks, Spaces and Apps"),
+      t("Médias, Studio Motion, réunions, tâches planifiées, Espaces et connecteurs", "Media, Studio Motion, meetings, scheduled tasks, Spaces and connectors"),
       t("Forfaits et crédits médias publiés", "Plans and media credits published"),
     ],
     missing: [
       t("Le lancement commercial, après la création d'OpenBaara SASU", "The commercial launch, after OpenBaara SASU is incorporated"),
       t("L'app téléphone", "The phone app"),
-      t("Le suivi des réunions, annoncé « bientôt »", "Meeting follow-up, announced as coming soon"),
     ],
   },
   {
@@ -448,8 +448,8 @@ export const ventures: Venture[] = [
       "Plans with creation credits included, and extra credits payable by Mobile Money or card. The cost of each creation is shown before you start.",
     ),
     edge: t(
-      "Jelia reprend le travail créatif de l'ancien Baarali et s'appuie sur les briques du studio ; il sert aussi de moteur créatif à d'autres ventures, comme l'assistant de Jemabi.",
-      "Jelia carries forward the creative work of the former Baarali and builds on the studio's blocks; it also serves as the creative engine for other ventures, such as Jemabi's assistant.",
+      "Jelia reprend un travail créatif déjà construit et mis en ligne, et s'appuie sur les briques du studio ; il sert aussi de moteur créatif à d'autres ventures, comme l'assistant de Jemabi.",
+      "Jelia carries forward creative work already built and put online, and builds on the studio's blocks; it also serves as the creative engine for other ventures, such as Jemabi's assistant.",
     ),
     vision: t(
       "Être le griot numérique de chaque créateur africain : mettre un studio de production complet dans son téléphone, et donner à ses histoires la qualité qu'il faut pour toucher le monde.",
@@ -467,7 +467,7 @@ export const ventures: Venture[] = [
       t("Studios image, vidéo, cinéma, audio et avatars construits", "Image, video, cinema, audio and avatar studios built"),
       t("Identité de marque, campagnes et publication sur les réseaux", "Brand identity, campaigns and social publishing"),
       t("Crédits, paiements locaux et boutique", "Credits, local payments and shop"),
-      t("Déjà mis en ligne une première fois, sous le nom de Baarali", "Already put online once, under the Baarali name"),
+      t("Déjà mis en ligne une première fois, sous un autre nom", "Already put online once, under another name"),
     ],
     missing: [
       t("La nouvelle marque Jelia et sa mise en ligne", "The new Jelia brand and going live"),
@@ -548,8 +548,8 @@ export const ventures: Venture[] = [
     ],
   },
   {
-    slug: "baarali-entreprise",
-    name: "Baarali Entreprise",
+    slug: "djazzi-entreprise",
+    name: "Djazzi Entreprise",
     color: "#101012",
     palette: [
       { hex: "#0B0B0C", name: t("Noir", "Black") },
@@ -562,8 +562,8 @@ export const ventures: Venture[] = [
     site: null,
     stageIdx: 1,
     paused: t(
-      "En pause depuis août 2026, le temps que Baarali avance. Le travail est consigné pour la reprise.",
-      "Paused since August 2026 while Baarali moves forward. The work is documented for the restart.",
+      "En pause depuis août 2026, le temps que Djazzi avance. Le travail est consigné pour la reprise.",
+      "Paused since August 2026 while Djazzi moves forward. The work is documented for the restart.",
     ),
     progress: {
       within: null,
@@ -576,22 +576,22 @@ export const ventures: Venture[] = [
     sector: t("Intelligence artificielle", "Artificial intelligence"),
     market: t("Afrique francophone", "French-speaking Africa"),
     stage: t("Construction : en pause", "Build: paused"),
-    next: t("Reprise après Baarali", "Restart after Baarali"),
+    next: t("Reprise après Djazzi", "Restart after Djazzi"),
     line: t(
       "Une plateforme d'agents IA souveraine pour les entreprises et les institutions : construire, déployer et superviser des agents métier, sans que les données quittent l'infrastructure du client.",
       "A sovereign AI agent platform for companies and institutions: build, deploy and monitor business agents, without data ever leaving the client's infrastructure.",
     ),
     pitch: t(
-      "Baarali Entreprise met la sécurité et la souveraineté des données au cœur du produit, pas en option : un réglage envoie toute l'IA vers un moteur local, jusqu'à l'installation sans connexion. Et l'agent propose, une personne habilitée signe : aucun chemin ne mène de l'agent à l'exécution.",
-      "Baarali Enterprise puts data security and sovereignty at the heart of the product, not as an option: one setting routes all AI to a local engine, up to fully offline installation. And the agent proposes, an authorised person signs: no path leads from the agent to execution.",
+      "Djazzi Entreprise met la sécurité et la souveraineté des données au cœur du produit, pas en option : un réglage envoie toute l'IA vers un moteur local, jusqu'à l'installation sans connexion. Et l'agent propose, une personne habilitée signe : aucun chemin ne mène de l'agent à l'exécution.",
+      "Djazzi Enterprise puts data security and sovereignty at the heart of the product, not as an option: one setting routes all AI to a local engine, up to fully offline installation. And the agent proposes, an authorised person signs: no path leads from the agent to execution.",
     ),
     problem: t(
       "Les entreprises et les institutions veulent des agents IA branchés sur leurs données, mais ces données sont sensibles, réglementées, et ne peuvent pas quitter leur infrastructure.",
       "Companies and institutions want AI agents connected to their data, but that data is sensitive, regulated, and cannot leave their infrastructure.",
     ),
     answer: t(
-      "Baarali Entreprise déploie des agents métier chez le client, les relie à ses documents et à ses systèmes avec des droits stricts, et mesure leur qualité, leur disponibilité et leur coût.",
-      "Baarali Enterprise deploys business agents on the client's premises, connects them to its documents and systems with strict rights, and measures their quality, uptime and cost.",
+      "Djazzi Entreprise déploie des agents métier chez le client, les relie à ses documents et à ses systèmes avec des droits stricts, et mesure leur qualité, leur disponibilité et leur coût.",
+      "Djazzi Enterprise deploys business agents on the client's premises, connects them to its documents and systems with strict rights, and measures their quality, uptime and cost.",
     ),
     who: [
       i("Grandes entreprises", "Large companies", "Automatiser l'accueil, l'administration, les RH, le juridique et la relation client sans exposer leurs données.", "Automate front desk, administration, HR, legal and customer relations without exposing their data."),
@@ -603,8 +603,8 @@ export const ventures: Venture[] = [
       "A licence per deployment, integration billed per project and a support contract. The price of each call is known before it is sent.",
     ),
     edge: t(
-      "Les agents de Baarali, éprouvés chaque jour par ses utilisateurs, nourrissent Baarali Entreprise, qui les adapte aux exigences des grandes organisations.",
-      "Baarali's agents, proven every day by its users, feed Baarali Enterprise, which adapts them to large organisations' requirements.",
+      "Les agents de Djazzi, éprouvés chaque jour par ses utilisateurs, nourrissent Djazzi Entreprise, qui les adapte aux exigences des grandes organisations.",
+      "Djazzi's agents, proven every day by its users, feed Djazzi Enterprise, which adapts them to large organisations' requirements.",
     ),
     vision: t(
       "Permettre aux institutions africaines d'adopter l'IA sans renoncer à la maîtrise de leurs données, et faire émerger une IA d'entreprise conçue sur le continent.",
