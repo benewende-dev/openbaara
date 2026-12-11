@@ -70,9 +70,9 @@ export const FOUNDER = {
 
 /** Villes où les ventures opèrent ou se préparent, avec les ventures concernées. */
 export const MARKETS: { city: T; country: T; ventures: string[] }[] = [
-  { city: { fr: "Abidjan", en: "Abidjan" }, country: { fr: "Côte d'Ivoire", en: "Côte d'Ivoire" }, ventures: ["baarali", "colisgo", "jemabi", "baarali-entreprise"] },
+  { city: { fr: "Abidjan", en: "Abidjan" }, country: { fr: "Côte d'Ivoire", en: "Côte d'Ivoire" }, ventures: ["djazzi", "colisgo", "jemabi", "djazzi-entreprise"] },
   { city: { fr: "Ouagadougou", en: "Ouagadougou" }, country: { fr: "Burkina Faso", en: "Burkina Faso" }, ventures: ["sahely"] },
   { city: { fr: "Bamako", en: "Bamako" }, country: { fr: "Mali", en: "Mali" }, ventures: ["sahely"] },
   { city: { fr: "Niamey", en: "Niamey" }, country: { fr: "Niger", en: "Niger" }, ventures: ["sahely"] },
-  { city: { fr: "Lomé", en: "Lomé" }, country: { fr: "Togo", en: "Togo" }, ventures: ["baarali", "nafolia"] },
+  { city: { fr: "Lomé", en: "Lomé" }, country: { fr: "Togo", en: "Togo" }, ventures: ["djazzi", "nafolia"] },
 ];

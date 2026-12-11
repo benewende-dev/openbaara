@@ -18,13 +18,24 @@ const nextConfig: NextConfig = {
       ["/a-propos", "/societe"],
       ["/contact", "/societe#contact"],
       ["/solutions", "/services"],
-      ["/baarali-labs", "/ventures/baarali-entreprise"],
+      ["/baarali-labs", "/ventures/djazzi-entreprise"],
+      ["/ventures/baarali", "/ventures/djazzi"],
+      ["/ventures/baarali-entreprise", "/ventures/djazzi-entreprise"],
       ["/ventures/outio", "/ventures/jelia"],
     ];
-    return moved.flatMap(([from, to]) => [
-      { source: `/:locale(fr|en)${from}`, destination: `/:locale${to}`, permanent: true },
-      { source: from, destination: `/fr${to}`, permanent: true },
-    ]);
+    return [
+      // Une seule adresse pour le site : www renvoie vers openbaara.com (pas de pages en double).
+      {
+        source: "/:path*",
+        has: [{ type: "host" as const, value: "www.openbaara.com" }],
+        destination: "https://openbaara.com/:path*",
+        permanent: true,
+      },
+      ...moved.flatMap(([from, to]) => [
+        { source: `/:locale(fr|en)${from}`, destination: `/:locale${to}`, permanent: true },
+        { source: from, destination: `/fr${to}`, permanent: true },
+      ]),
+    ];
   },
 };
 
