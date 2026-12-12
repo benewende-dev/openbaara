@@ -2,7 +2,7 @@
 // Config requise en prod (secrets Fly : fly secrets set … -a openbaara) :
 //   RESEND_API_KEY   (obligatoire pour envoyer)
 //   LEAD_TO_EMAIL    (destinataire des leads ; défaut : contact@openbaara.com)
-//   LEAD_FROM_EMAIL  (expéditeur, sur le domaine vérifié openbaara.com ; défaut : onboarding@resend.dev)
+//   LEAD_FROM_EMAIL  (expéditeur, sur le domaine vérifié openbaara.com ; défaut : formulaires@openbaara.com)
 
 const RESEND_ENDPOINT = "https://api.resend.com/emails";
 
@@ -31,7 +31,7 @@ export async function sendLeadEmail(opts: {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return { ok: false, error: "not_configured" };
 
-  const from = process.env.LEAD_FROM_EMAIL || "OpenBaara <onboarding@resend.dev>";
+  const from = process.env.LEAD_FROM_EMAIL || "OpenBaara <formulaires@openbaara.com>";
   const to = opts.to || process.env.LEAD_TO_EMAIL || "contact@openbaara.com";
 
   try {
