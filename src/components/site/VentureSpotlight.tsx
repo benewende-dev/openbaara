@@ -52,6 +52,8 @@ export function VentureSpotlight({ items, lang }: { items: SpotItem[]; lang: "fr
         }}
         onPointerUp={() => { setTimeout(() => { drag.current = null; }, 0); }}
         onPointerCancel={() => { drag.current = null; }}
+        // Relâché hors de la scène : pointerup n'arrive jamais ici, on oublie le glisser en sortant.
+        onPointerLeave={() => { drag.current = null; }}
       >
         {items.map((v, i) => {
           let d = i - active;
@@ -90,6 +92,7 @@ export function VentureSpotlight({ items, lang }: { items: SpotItem[]; lang: "fr
               className="spot-card"
               style={style}
               tabIndex={-1}
+              aria-hidden="true"
               aria-label={v.name}
               onClick={() => { if (!drag.current?.moved) go(i); }}
             >
@@ -114,9 +117,9 @@ export function VentureSpotlight({ items, lang }: { items: SpotItem[]; lang: "fr
 
       <div className="spot-nav">
         <button type="button" className="spot-arrow" onClick={() => go(active - 1)} aria-label={c.prev}>←</button>
-        <div className="spot-names" role="tablist">
+        <div className="spot-names">
           {items.map((v, i) => (
-            <button key={v.slug} type="button" role="tab" aria-selected={i === active} className={i === active ? "on" : ""} onClick={() => go(i)}>
+            <button key={v.slug} type="button" aria-pressed={i === active} className={i === active ? "on" : ""} onClick={() => go(i)}>
               {v.name}
             </button>
           ))}
