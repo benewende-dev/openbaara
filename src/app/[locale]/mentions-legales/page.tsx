@@ -5,7 +5,7 @@ const content: { fr: LegalContent; en: LegalContent } = {
   fr: {
     title: "Mentions légales",
     updatedLabel: "Légal",
-    updated: "Dernière mise à jour : 29 juin 2026",
+    updated: "Dernière mise à jour : 12 décembre 2026",
     sections: [
       {
         heading: "Éditeur du site",
@@ -22,7 +22,7 @@ const content: { fr: LegalContent; en: LegalContent } = {
       {
         heading: "Hébergement",
         body: [
-          "Le site est hébergé par Vercel Inc., 340 S Lemon Avenue #4133, Walnut, CA 91789, États-Unis (vercel.com).",
+          "Le site est hébergé par Fly.io, Inc. (fly.io), sur des serveurs situés à Londres, Royaume-Uni. Adresse de l'hébergeur : [À COMPLÉTER].",
         ],
       },
       {
@@ -56,7 +56,7 @@ const content: { fr: LegalContent; en: LegalContent } = {
   en: {
     title: "Legal notice",
     updatedLabel: "Legal",
-    updated: "Last updated: June 29, 2026",
+    updated: "Last updated: December 12, 2026",
     sections: [
       {
         heading: "Site publisher",
@@ -73,7 +73,7 @@ const content: { fr: LegalContent; en: LegalContent } = {
       {
         heading: "Hosting",
         body: [
-          "The website is hosted by Vercel Inc., 340 S Lemon Avenue #4133, Walnut, CA 91789, United States (vercel.com).",
+          "The website is hosted by Fly.io, Inc. (fly.io), on servers located in London, United Kingdom. Host's address: [TO BE COMPLETED].",
         ],
       },
       {
