@@ -137,7 +137,7 @@ export const ventures: Venture[] = [
       x(true, "Médias, Studio Motion, réunions, tâches planifiées, Espaces et connecteurs", "Media, Studio Motion, meetings, scheduled tasks, Spaces and connectors"),
       s(true, "Forfaits et crédits médias publiés", "Plans and media credits published"),
       s(false, "La création d'OpenBaara SASU", "The incorporation of OpenBaara SASU"),
-      s(false, "Le lancement commercial, après la création d'OpenBaara SASU", "The commercial launch, after OpenBaara SASU is incorporated"),
+      s(false, "Le lancement commercial, juste après", "The commercial launch, right after"),
       s(false, "L'app téléphone", "The phone app"),
     ],
     cta: "site",
