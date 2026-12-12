@@ -85,12 +85,12 @@ html {
 }
 
 :root {
-  --bg: #F6F6F4; --bg2: #EDEDEA; --surface: #FFFFFF; --fg: #121214; --fg2: #3E3E44; --muted: #6B6B72;
+  --bg: #F6F6F4; --bg2: #EDEDEA; --surface: #FFFFFF; --fg: #121214; --fg2: #36363C; --muted: #606067;
   --line: #E1E1DC; --line2: #CFCFCA; --accent: #1D6B52; --accent-fg: #FFFFFF; --accent-soft: #E2EEE8;
   --err: #B3261E;
 }
 .dark {
-  --bg: #0F1011; --bg2: #151618; --surface: #1A1B1D; --fg: #ECECE8; --fg2: #B8B8B3; --muted: #8B8B86;
+  --bg: #0F1011; --bg2: #151618; --surface: #1A1B1D; --fg: #ECECE8; --fg2: #CBCBC6; --muted: #9D9D98;
   --line: #26272A; --line2: #36373B; --accent: #72C9A5; --accent-fg: #0F1011; --accent-soft: #17271F;
   --err: #F08B84;
 }

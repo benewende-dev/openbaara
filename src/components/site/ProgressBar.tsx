@@ -1,39 +1,59 @@
-import { PROGRESS_DATE, ventureProgress, type Venture } from "@/data/ventures";
+import { PROGRESS_DATE, STAGES, ventureAccent, ventureProgress, type Venture } from "@/data/ventures";
+import { StageMeter } from "./StageMeter";
 
 const COPY = {
-  fr: { label: "Avancement", estimated: "estimation", paused: "En pause", asOf: (d: string) => `au ${d}` },
-  en: { label: "Progress", estimated: "estimate", paused: "Paused", asOf: (d: string) => `as of ${d}` },
+  fr: {
+    label: "Avancement",
+    paused: "En pause",
+    step: (n: number, total: number, name: string) => `Étape ${n} sur ${total} · ${name}`,
+    milestones: (d: number, t: number) => `${d} jalon${d > 1 ? "s" : ""} sur ${t}`,
+    plan: (p: number) => `${p} % de l'étape`,
+    asOf: (d: string) => `Relu le ${d}`,
+  },
+  en: {
+    label: "Progress",
+    paused: "Paused",
+    step: (n: number, total: number, name: string) => `Stage ${n} of ${total} · ${name}`,
+    milestones: (d: number, t: number) => `${d} of ${t} milestone${t > 1 ? "s" : ""}`,
+    plan: (p: number) => `${p}% of the stage`,
+    asOf: (d: string) => `Reviewed ${d}`,
+  },
 };
 
-/** Barre d'avancement d'une venture : même règle pour toutes, base affichée en dessous si demandé. */
+/**
+ * Avancement d'une venture : jauge en cinq étapes à la couleur de la marque,
+ * l'étape et sa mesure en dessous ; la version détaillée ajoute la base de la mesure.
+ */
 export function ProgressBar({ venture, lang, detailed = false }: { venture: Venture; lang: "fr" | "en"; detailed?: boolean }) {
   const c = COPY[lang];
-  const { pct, estimated } = ventureProgress(venture);
+  const p = ventureProgress(venture);
   const date = new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "fr-FR", { dateStyle: "long", timeZone: "UTC" }).format(PROGRESS_DATE);
+  const measure = p.measured === "plan" ? c.plan(Math.round(p.within * 100)) : c.milestones(p.done, p.total);
   return (
-    <div className="flex flex-col gap-1.5">
+    <div className="flex flex-col gap-2">
       <div className="flex items-baseline justify-between gap-3 small">
         <span className="muted">
           {c.label}
           {venture.paused && <span className="ml-2 rounded border border-[var(--line2)] px-1.5 py-px text-[12px] text-[var(--fg)]">{c.paused}</span>}
         </span>
-        <span className="num font-semibold">
-          {pct} %{estimated && <span className="muted font-normal"> · {c.estimated}</span>}
-        </span>
+        <span className="num font-semibold">{p.pct} %</span>
       </div>
-      <div
-        role="progressbar"
-        aria-label={`${c.label} ${venture.name}`}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={pct}
-        className="h-1.5 overflow-hidden rounded-full bg-[var(--bg2)]"
-      >
-        <div className="h-full rounded-full" style={{ width: `${pct}%`, background: venture.paused ? "var(--muted)" : "var(--fg)" }} />
-      </div>
+      <StageMeter
+        name={venture.name}
+        stageIdx={venture.stageIdx}
+        within={p.within}
+        pct={p.pct}
+        accent={ventureAccent(venture)}
+        paused={Boolean(venture.paused)}
+        lang={lang}
+        size={detailed ? "md" : "sm"}
+      />
+      <span className="text-[13px] leading-snug muted">
+        {c.step(venture.stageIdx + 1, STAGES.length, STAGES[venture.stageIdx][lang])} · {measure}
+      </span>
       {detailed && (
         <p className="small muted m-0">
-          {venture.progress.basis[lang]} ({c.asOf(date)})
+          {venture.progress.basis[lang]} {c.asOf(date)}.
         </p>
       )}
     </div>
