@@ -243,14 +243,17 @@ a:hover > .poster .name { transform: translateY(-6px); }
 @media (max-width: 767px) {
   .steps { padding: 0 0 0 26px; }
   .steps::before, .steps::after { top: 0; left: 4px; width: 2px; height: auto; bottom: 0; }
-  .steps::after { height: calc(var(--reach, 0) * 100%); bottom: auto; transform-origin: top; }
-  .steps > li::before { top: 4px; left: -26px; }
+  /* Les étapes n'ont pas la même hauteur : le trait plein est posé étape par étape,
+     d'un point au suivant, et s'arrête pile sur le point de l'étape la plus avancée. */
+  .steps::after { display: none; }
+  .steps > li::before { top: 4px; left: -26px; z-index: 1; }
+  .steps > li.on:has(+ li.on)::after { content: ""; position: absolute; left: -22px; top: 9px; width: 2px; height: calc(100% + 28px); background: var(--fg); transform-origin: top; }
 }
 @media (min-width: 768px) { .steps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; } }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .steps::after { animation: fill linear both; animation-timeline: view(); animation-range: entry 20% cover 45%; }
-    @media (max-width: 767px) { .steps::after { animation-name: fillY; } }
+    @media (max-width: 767px) { .steps > li.on:has(+ li.on)::after { animation: fillY linear both; animation-timeline: view(); animation-range: entry 10% entry 100%; } }
   }
 }
 @keyframes fillY { from { transform: scaleY(0); } to { transform: scaleY(1); } }

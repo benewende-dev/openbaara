@@ -6,6 +6,8 @@
 
 type T = { fr: string; en: string };
 type Item = { t: T; d: T };
+/** Une ligne d'état : faite ou non, et comptée ou non comme jalon de l'étape en cours. */
+type Status = { t: T; done: boolean; step: boolean };
 
 export type VentureCategory = "ia" | "crea" | "mob" | "mode" | "fin";
 
@@ -30,10 +32,11 @@ export type Venture = {
    */
   progress: { within: number | null; basis: T };
   /**
-   * Jalons de l'étape en cours, tirés de ce qui existe et de ce qui manque dans le dépôt.
-   * Quand le plan de la venture n'est pas chiffré, ils mesurent la part réalisée de l'étape.
+   * Ce qui existe (done) et ce qui manque, en une seule liste : la fiche en tire ses deux colonnes.
+   * Les jalons de l'étape en cours (s) mesurent sa part réalisée quand le plan n'est pas chiffré ;
+   * les autres lignes (x) informent sans compter.
    */
-  milestones: { t: T; done: boolean }[];
+  status: Status[];
   /** Bouton principal de la fiche. */
   cta: "site" | "demo" | "waitlist" | "notify";
   sector: T;
@@ -51,13 +54,13 @@ export type Venture = {
   features: Item[];
   /** Les formes du produit (ordinateur, téléphone…), quand il y en a plusieurs. */
   surfaces?: Item[];
-  /** Ce qui existe vraiment aujourd'hui, et ce qui manque encore. */
-  today: T[];
-  missing: T[];
 };
 
 const t = (fr: string, en: string): T => ({ fr, en });
-const m = (done: boolean, fr: string, en: string) => ({ t: t(fr, en), done });
+/** Jalon de l'étape en cours, compté dans l'avancement. */
+const s = (done: boolean, fr: string, en: string): Status => ({ t: t(fr, en), done, step: true });
+/** Ligne d'information, affichée sans compter dans l'avancement. */
+const x = (done: boolean, fr: string, en: string): Status => ({ t: t(fr, en), done, step: false });
 const i = (tfr: string, ten: string, dfr: string, den: string): Item => ({ t: t(tfr, ten), d: t(dfr, den) });
 
 export const CATEGORIES: { id: VentureCategory; label: T }[] = [
@@ -85,12 +88,18 @@ export const PROGRESS_DATE = new Date("2026-11-06T00:00:00Z");
  * (tâches, tickets) ou, à défaut, par ses jalons atteints.
  */
 export function ventureProgress(v: Venture): { pct: number; within: number; done: number; total: number; measured: "plan" | "milestones" } {
-  const done = v.milestones.filter((x) => x.done).length;
-  const total = v.milestones.length;
+  const steps = v.status.filter((l) => l.step);
+  const done = steps.filter((l) => l.done).length;
+  const total = steps.length;
   const raw = v.progress.within ?? (total ? done / total : 0);
   const within = Math.min(1, Math.max(0, raw));
   return { pct: Math.round((v.stageIdx + within) * 20), within, done, total, measured: v.progress.within === null ? "milestones" : "plan" };
 }
+
+/** Ce qui existe vraiment aujourd'hui. */
+export const ventureToday = (v: Venture): T[] => v.status.filter((l) => l.done).map((l) => l.t);
+/** Ce qui manque encore. */
+export const ventureMissing = (v: Venture): T[] => v.status.filter((l) => !l.done).map((l) => l.t);
 
 /** Couleur d'accent d'une venture : sa couleur de marque si elle est colorée, sinon l'encre du site (marques en noir et blanc). */
 export function ventureAccent(v: Venture): string {
@@ -121,14 +130,15 @@ export const ventures: Venture[] = [
         "Public beta: downloadable Mac and Windows apps that update themselves, accounts and plans online. The commercial launch follows the company's incorporation.",
       ),
     },
-    milestones: [
-      m(true, "Site, comptes et forfaits en ligne", "Website, accounts and plans online"),
-      m(true, "Apps Mac et Windows en bêta, avec mise à jour automatique", "Mac and Windows apps in beta, with automatic updates"),
-      m(true, "Un agent par personne dans le cloud, avec mémoire et fichiers", "One cloud agent per person, with memory and files"),
-      m(true, "Forfaits et crédits médias publiés", "Plans and media credits published"),
-      m(false, "Création d'OpenBaara SASU", "Incorporation of OpenBaara SASU"),
-      m(false, "L'app téléphone", "The phone app"),
-      m(false, "Le lancement commercial", "The commercial launch"),
+    status: [
+      s(true, "Site, comptes et forfaits en ligne (djazzi.com)", "Website, accounts and plans online (djazzi.com)"),
+      s(true, "Apps Mac et Windows en bêta, avec mise à jour automatique", "Mac and Windows apps in beta, with automatic updates"),
+      s(true, "Un agent par personne dans le cloud, avec mémoire et fichiers", "One agent per person in the cloud, with memory and files"),
+      x(true, "Médias, Studio Motion, réunions, tâches planifiées, Espaces et connecteurs", "Media, Studio Motion, meetings, scheduled tasks, Spaces and connectors"),
+      s(true, "Forfaits et crédits médias publiés", "Plans and media credits published"),
+      s(false, "La création d'OpenBaara SASU", "The incorporation of OpenBaara SASU"),
+      s(false, "Le lancement commercial, juste après", "The commercial launch, right after"),
+      s(false, "L'app téléphone", "The phone app"),
     ],
     cta: "site",
     sector: t("Intelligence artificielle", "Artificial intelligence"),
@@ -180,17 +190,6 @@ export const ventures: Venture[] = [
       i("Sur l'ordinateur", "On the desktop", "Un vrai poste de travail : vos conversations, vos agents, vos fichiers, vos tâches et vos créations, sur Mac et Windows.", "A real workspace: your conversations, your agents, your files, your tasks and your creations, on Mac and Windows."),
       i("Sur le téléphone (bientôt)", "On the phone (coming soon)", "Un agent qui prend les devants : il fait remonter ce qui demande votre attention (messages, agenda, relances), mène les tâches seul sur sa machine dans le cloud, même téléphone éteint, et vous demande votre accord avant d'envoyer, de payer ou de signer.", "An agent that takes the initiative: it surfaces what needs your attention (messages, calendar, follow-ups), carries out tasks on its own cloud machine even when your phone is off, and asks for your approval before sending, paying or signing."),
     ],
-    today: [
-      t("Site, comptes et forfaits en ligne (djazzi.com)", "Website, accounts and plans online (djazzi.com)"),
-      t("Apps Mac et Windows en bêta, avec mise à jour automatique", "Mac and Windows apps in beta, with automatic updates"),
-      t("Un agent par personne dans le cloud, avec mémoire et fichiers", "One agent per person in the cloud, with memory and files"),
-      t("Médias, Studio Motion, réunions, tâches planifiées, Espaces et connecteurs", "Media, Studio Motion, meetings, scheduled tasks, Spaces and connectors"),
-      t("Forfaits et crédits médias publiés", "Plans and media credits published"),
-    ],
-    missing: [
-      t("Le lancement commercial, après la création d'OpenBaara SASU", "The commercial launch, after OpenBaara SASU is incorporated"),
-      t("L'app téléphone", "The phone app"),
-    ],
   },
   {
     slug: "sahely",
@@ -213,12 +212,14 @@ export const ventures: Venture[] = [
         "67 of 97 tasks done in the specified work packages. VTC prototype: not yet ready for a real pilot.",
       ),
     },
-    milestones: [
-      m(true, "Applications client, chauffeur et partenaire, back-office et API", "Customer, driver and partner apps, back office and API"),
-      m(true, "Livraison (moto, cargo) et commerce intégrés au code", "Delivery (motorbike, cargo) and commerce in the code"),
-      m(true, "Sauvegarde et restauration exercées, supervision et procédure d'incident", "Backup and restore rehearsed, monitoring and incident procedure"),
-      m(false, "Lots fiabilité et expérience VTC, presque terminés", "Reliability and VTC experience packages, nearly done"),
-      m(false, "Validation des parcours sur le terrain avant le pilote", "Field validation of the journeys before the pilot"),
+    status: [
+      s(true, "Applications client, chauffeur et partenaire, back-office et API", "Customer, driver and partner apps, back office and API"),
+      s(true, "Livraison (moto, cargo) et commerce intégrés au code", "Delivery (motorbike, van) and commerce integrated in the code"),
+      s(true, "Sauvegarde et restauration exercées, supervision et procédure d'incident", "Backup and restore rehearsed, monitoring and incident procedure"),
+      s(false, "Lots fiabilité et expérience VTC, presque terminés", "VTC reliability and experience packages, nearly complete"),
+      s(false, "Validation des parcours sur le terrain avant le pilote", "Field validation of journeys before the pilot"),
+      x(false, "Colis payés à la livraison (en cours) et trajets sur nos serveurs", "Cash-on-delivery parcels (in progress) and routing on our servers"),
+      x(false, "Bus entre les villes, reportés après le lancement", "Intercity buses, postponed until after launch"),
     ],
     cta: "waitlist",
     sector: t("Mobilité et commerce", "Mobility and commerce"),
@@ -266,17 +267,6 @@ export const ventures: Venture[] = [
       i("Assistance", "Support", "Une demande depuis l'aide, le portefeuille ou le suivi d'une commande, avec conversation, photos et rappel.", "A request from help, the wallet or an order's tracking, with chat, photos and call-back."),
       i("Bilingue, pensée pour le réseau", "Bilingual, built for the network", "En français et en anglais, légère, utilisable en 3G et sur les téléphones d'entrée de gamme.", "In French and English, light, usable on 3G and entry-level phones."),
     ],
-    today: [
-      t("Applications client, chauffeur et partenaire, back-office et API", "Customer, driver and partner apps, back office and API"),
-      t("Lots fiabilité et expérience VTC presque terminés", "VTC reliability and experience packages nearly complete"),
-      t("Livraison (moto, cargo) et commerce intégrés au code", "Delivery (motorbike, van) and commerce integrated in the code"),
-      t("Sauvegarde et restauration exercées, supervision et procédure d'incident", "Backup and restore rehearsed, monitoring and incident procedure"),
-    ],
-    missing: [
-      t("Validation des parcours sur le terrain avant le pilote", "Field validation of journeys before the pilot"),
-      t("Colis payés à la livraison (en cours) et trajets sur nos serveurs", "Cash-on-delivery parcels (in progress) and routing on our servers"),
-      t("Bus entre les villes, reportés après le lancement", "Intercity buses, postponed until after launch"),
-    ],
   },
   {
     slug: "jemabi",
@@ -298,12 +288,12 @@ export const ventures: Venture[] = [
         "144 of 426 items done in the roadmap to launch. Vendor sign-up is built; the catalogue and ordering are not yet.",
       ),
     },
-    milestones: [
-      m(true, "Application iOS, Android et ordinateur sur une seule base de code", "iOS, Android and desktop app on a single codebase"),
-      m(true, "Système de design et bibliothèque de composants, 287 tests", "Design system and component library, 287 tests"),
-      m(true, "Inscription vendeur, file de validation, envoi des pièces et connexion par code", "Vendor sign-up, review queue, document upload and code sign-in"),
-      m(false, "Catalogue, panier et commande", "Catalogue, basket and ordering"),
-      m(false, "Paiement et reversement aux vendeurs", "Payment and payouts to vendors"),
+    status: [
+      s(true, "Application iOS, Android et ordinateur sur une seule base de code", "iOS, Android and desktop app on a single codebase"),
+      s(true, "Système de design et bibliothèque de composants, 287 tests", "Design system and component library, 287 tests"),
+      s(true, "Inscription vendeur, file de validation, envoi des pièces et connexion par code", "Vendor sign-up, review queue, document upload and code sign-in"),
+      s(false, "Catalogue, panier et commande", "Catalogue, cart and ordering"),
+      s(false, "Paiement et reversement aux vendeurs", "Payment and payouts to sellers"),
     ],
     cta: "notify",
     sector: t("Mode et accessoires", "Fashion and accessories"),
@@ -351,15 +341,6 @@ export const ventures: Venture[] = [
       i("Pensée pour le mobile et le réseau lent", "Built for mobile and slow networks", "Navigation au pouce, images légères, catalogue et panier gardés hors ligne.", "Thumb navigation, light images, catalogue and cart kept offline."),
       i("À venir", "Coming later", "Vues à 360°, vente en direct, conseil de styliste, essayage et assistant à la voix.", "360° views, live selling, stylist advice, try-on and a voice assistant."),
     ],
-    today: [
-      t("Application iOS, Android et ordinateur sur une seule base de code", "iOS, Android and desktop app on a single codebase"),
-      t("Système de design et bibliothèque de composants, 287 tests", "Design system and component library, 287 tests"),
-      t("Inscription vendeur, file de validation, envoi des pièces et connexion par code", "Vendor sign-up, review queue, document upload and code sign-in"),
-    ],
-    missing: [
-      t("Catalogue, panier et commande", "Catalogue, cart and ordering"),
-      t("Paiement et reversement aux vendeurs", "Payment and payouts to sellers"),
-    ],
   },
   {
     slug: "nafolia",
@@ -381,13 +362,14 @@ export const ventures: Venture[] = [
         "Vision, architecture and ten V1 specifications written, in draft. No code yet.",
       ),
     },
-    milestones: [
-      m(true, "Vision et offres rédigées", "Vision and offers written"),
-      m(true, "Architecture rédigée", "Architecture written"),
-      m(true, "Dix spécifications de la V1, en brouillon", "Ten V1 specifications, in draft"),
-      m(true, "Modèle de menace et sécurité spécifiés", "Threat model and security specified"),
-      m(false, "Spécifications de la V1 validées", "V1 specifications approved"),
-      m(false, "Partenaires bancaires agréés", "Licensed banking partners"),
+    status: [
+      s(true, "Vision et offres rédigées", "Vision and plans written"),
+      s(true, "Architecture rédigée", "Architecture written"),
+      s(true, "Dix spécifications de la V1 en brouillon, du socle au corridor France → Burkina Faso", "Ten V1 specifications in draft, from the ledger to the France → Burkina Faso corridor"),
+      s(true, "Modèle de menace et sécurité spécifiés", "Threat model and security specified"),
+      s(false, "Les spécifications de la V1 validées", "The V1 specifications approved"),
+      x(false, "Le code", "The code"),
+      s(false, "Les partenaires bancaires agréés", "Licensed banking partners"),
     ],
     cta: "waitlist",
     sector: t("Finance", "Finance"),
@@ -435,15 +417,6 @@ export const ventures: Venture[] = [
       i("Sécurité de banque privée", "Private-bank security", "Cercle de confiance, contrôle par le risque, code de contrainte en cas de pression.", "Circle of trust, risk-based checks, a duress code in case of pressure."),
       i("Multi-devises", "Multi-currency", "Franc CFA, euro et un compte en dollars numériques, cartes virtuelles, physiques et métal selon la formule.", "CFA franc, euro and a digital dollar account, virtual, physical and metal cards depending on the plan."),
     ],
-    today: [
-      t("Vision, offres et architecture rédigées", "Vision, plans and architecture written"),
-      t("Dix spécifications de la V1, du socle au corridor France → Burkina Faso", "Ten V1 specifications, from the ledger to the France → Burkina Faso corridor"),
-      t("Modèle de menace et sécurité spécifiés", "Threat model and security specified"),
-    ],
-    missing: [
-      t("Le code", "The code"),
-      t("Les partenaires bancaires agréés", "Licensed banking partners"),
-    ],
   },
   {
     slug: "jelia",
@@ -465,12 +438,12 @@ export const ventures: Venture[] = [
         "Image, video, cinema, audio and avatar studios built from March to September 2026 (under the working name wenastudio) and already put online once. To be relaunched under the Jelia brand.",
       ),
     },
-    milestones: [
-      m(true, "Studios image, vidéo, cinéma, audio et avatars construits", "Image, video, cinema, audio and avatar studios built"),
-      m(true, "Identité de marque, campagnes et publication sur les réseaux", "Brand identity, campaigns and social publishing"),
-      m(true, "Crédits, paiements locaux et boutique", "Credits, local payments and shop"),
-      m(true, "Première mise en ligne, sous un autre nom", "First release, under another name"),
-      m(false, "La nouvelle marque Jelia et sa mise en ligne", "The new Jelia brand and its release"),
+    status: [
+      s(true, "Studios image, vidéo, cinéma, audio et avatars construits", "Image, video, cinema, audio and avatar studios built"),
+      s(true, "Identité de marque, campagnes et publication sur les réseaux", "Brand identity, campaigns and social publishing"),
+      s(true, "Crédits, paiements locaux et boutique", "Credits, local payments and shop"),
+      s(true, "Déjà mis en ligne une première fois, sous un autre nom", "Already put online once, under another name"),
+      s(false, "La nouvelle marque Jelia et sa mise en ligne", "The new Jelia brand and going live"),
     ],
     cta: "waitlist",
     sector: t("Création et IA", "Creation and AI"),
@@ -518,15 +491,6 @@ export const ventures: Venture[] = [
       i("Marque et réseaux sociaux", "Brand and social media", "Identité de marque, campagnes, planification et publication sur plusieurs réseaux.", "Brand identity, campaigns, scheduling and publishing across several networks."),
       i("Vendre ses créations", "Selling your work", "Boutique, distribution musicale et revenus du créateur.", "Shop, music distribution and creator revenue."),
     ],
-    today: [
-      t("Studios image, vidéo, cinéma, audio et avatars construits", "Image, video, cinema, audio and avatar studios built"),
-      t("Identité de marque, campagnes et publication sur les réseaux", "Brand identity, campaigns and social publishing"),
-      t("Crédits, paiements locaux et boutique", "Credits, local payments and shop"),
-      t("Déjà mis en ligne une première fois, sous un autre nom", "Already put online once, under another name"),
-    ],
-    missing: [
-      t("La nouvelle marque Jelia et sa mise en ligne", "The new Jelia brand and going live"),
-    ],
   },
   {
     slug: "colisgo",
@@ -548,12 +512,12 @@ export const ventures: Venture[] = [
         "Start of build: 0 of 15 tickets closed. Delivery rules have been extracted from Sahely and tested; no ColisGo app works yet.",
       ),
     },
-    milestones: [
-      m(true, "Spécification produit, parcours, modèle de données et critères de lancement", "Product spec, journeys, data model and launch criteria"),
-      m(true, "Règles de livraison extraites de Sahely et testées", "Delivery rules extracted from Sahely and tested"),
-      m(false, "Applications client et livreur", "Customer and courier apps"),
-      m(false, "Console d'exploitation", "Operations console"),
-      m(false, "Paiement", "Payment"),
+    status: [
+      s(true, "Spécification produit, parcours, modèle de données et critères de lancement", "Product spec, journeys, data model and launch criteria"),
+      s(true, "Règles de livraison (prix, frais de retour, états) extraites de Sahely et testées", "Delivery rules (prices, return fees, states) extracted from Sahely and tested"),
+      s(false, "Les applications client et livreur", "The customer and courier apps"),
+      s(false, "La console d'exploitation", "The operations console"),
+      s(false, "Le paiement", "Payment"),
     ],
     cta: "notify",
     sector: t("Logistique", "Logistics"),
@@ -601,13 +565,6 @@ export const ventures: Venture[] = [
       i("ColisGo Pro", "ColisGo Pro", "Une offre et un espace pour les commerçants qui expédient chaque jour.", "An offer and a space for merchants who ship every day."),
       i("Console d'opérations", "Operations console", "Répartition, support, finance et flotte, pour l'équipe.", "Dispatch, support, finance and fleet, for the team."),
     ],
-    today: [
-      t("Spécification produit, parcours, modèle de données et critères de lancement", "Product spec, journeys, data model and launch criteria"),
-      t("Règles de livraison (prix, frais de retour, états) extraites de Sahely et testées", "Delivery rules (prices, return fees, states) extracted from Sahely and tested"),
-    ],
-    missing: [
-      t("Les applications client et livreur, la console et le paiement", "The customer and courier apps, the console and payment"),
-    ],
   },
   {
     slug: "djazzi-entreprise",
@@ -634,11 +591,12 @@ export const ventures: Venture[] = [
         "Platform built and tested (isolation, knowledge, agents, channels, monitoring). Billing is missing. Paused.",
       ),
     },
-    milestones: [
-      m(true, "Backend et console web, tests sur deux bases de données", "Backend and web console, tested on two databases"),
-      m(true, "Cloisonnement, comptes, rôles, authentification unique et journal d'audit", "Isolation, accounts, roles, single sign-on and audit log"),
-      m(true, "Connecteurs, recherche avec citations, agents, packs métier et canaux", "Connectors, cited search, agents, business packs and channels"),
-      m(false, "L'encaissement, en monnaie locale", "Billing, in local currency"),
+    status: [
+      s(true, "Backend et console web, tests sur deux bases de données", "Backend and web console, tests on two databases"),
+      s(true, "Cloisonnement, comptes, rôles, authentification unique et journal d'audit", "Isolation, accounts, roles, single sign-on and audit log"),
+      s(true, "Connecteurs, recherche avec citations, agents, packs métier et canaux", "Connectors, search with citations, agents, business packs and channels"),
+      s(false, "L'encaissement, à concevoir en monnaie locale", "Billing, to be designed in local currency"),
+      x(false, "La reprise du chantier", "Restarting the work"),
     ],
     cta: "demo",
     sector: t("Intelligence artificielle", "Artificial intelligence"),
@@ -685,15 +643,6 @@ export const ventures: Venture[] = [
       i("Agents sous contrôle", "Agents under control", "Autorisations sur cinq axes, délégation bornée entre agents, mémoire effaçable, cinq packs métier.", "Permissions on five axes, bounded delegation between agents, erasable memory, five business packs."),
       i("WhatsApp, USSD et API", "WhatsApp, USSD and API", "L'agent se joint aussi depuis un téléphone à touches, sans connexion internet.", "The agent can also be reached from a keypad phone, without an internet connection."),
       i("Supervision", "Monitoring", "Traces, jeux d'épreuves, disponibilité mesurée et coût réel par modèle.", "Traces, test suites, measured uptime and real cost per model."),
-    ],
-    today: [
-      t("Backend et console web, tests sur deux bases de données", "Backend and web console, tests on two databases"),
-      t("Cloisonnement, comptes, rôles, authentification unique et journal d'audit", "Isolation, accounts, roles, single sign-on and audit log"),
-      t("Connecteurs, recherche avec citations, agents, packs métier et canaux", "Connectors, search with citations, agents, business packs and channels"),
-    ],
-    missing: [
-      t("L'encaissement, à concevoir en monnaie locale", "Billing, to be designed in local currency"),
-      t("La reprise du chantier", "Restarting the work"),
     ],
   },
 ];

@@ -23,8 +23,9 @@ const COPY = {
 /**
  * Avancement d'une venture : jauge en cinq étapes à la couleur de la marque,
  * l'étape et sa mesure en dessous ; la version détaillée ajoute la base de la mesure.
+ * Dans un tableau qui a déjà sa colonne « Stade », `compact` ne garde que la mesure.
  */
-export function ProgressBar({ venture, lang, detailed = false }: { venture: Venture; lang: "fr" | "en"; detailed?: boolean }) {
+export function ProgressBar({ venture, lang, detailed = false, compact = false }: { venture: Venture; lang: "fr" | "en"; detailed?: boolean; compact?: boolean }) {
   const c = COPY[lang];
   const p = ventureProgress(venture);
   const date = new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "fr-FR", { dateStyle: "long", timeZone: "UTC" }).format(PROGRESS_DATE);
@@ -49,7 +50,7 @@ export function ProgressBar({ venture, lang, detailed = false }: { venture: Vent
         size={detailed ? "md" : "sm"}
       />
       <span className="text-[13px] leading-snug muted">
-        {c.step(venture.stageIdx + 1, STAGES.length, STAGES[venture.stageIdx][lang])} · {measure}
+        {compact ? measure : <>{c.step(venture.stageIdx + 1, STAGES.length, STAGES[venture.stageIdx][lang])} · {measure}</>}
       </span>
       {detailed && (
         <p className="small muted m-0">

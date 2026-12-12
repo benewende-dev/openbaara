@@ -113,7 +113,7 @@ export default async function InvestorsPage({ params }: { params: Promise<{ loca
                 <td>{v.sector[lang]}</td>
                 <td>{v.market[lang]}</td>
                 <td className="!text-[var(--fg)]">{v.stage[lang]}</td>
-                <td className="min-w-[170px]"><ProgressBar venture={v} lang={lang} /></td>
+                <td className="min-w-[170px]"><ProgressBar venture={v} lang={lang} compact /></td>
                 <td>{v.next[lang]}</td>
               </tr>
             ))}
