@@ -94,7 +94,7 @@ export function VenturesView({ lang }: { lang: Lang }) {
                 <td>{v.sector[lang]}</td>
                 <td>{v.market[lang]}</td>
                 <td className="!text-[var(--fg)]">{v.stage[lang]}</td>
-                <td className="min-w-[160px]"><ProgressBar venture={v} lang={lang} /></td>
+                <td className="min-w-[160px]"><ProgressBar venture={v} lang={lang} compact /></td>
                 <td className="text-right"><Link href={`/ventures/${v.slug}`} className="link">{c.see} <Arrow /></Link></td>
               </tr>
             ))}

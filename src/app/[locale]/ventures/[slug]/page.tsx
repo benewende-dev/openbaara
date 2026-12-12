@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/routing";
-import { ventures, getVenture, STAGES } from "@/data/ventures";
+import { ventures, getVenture, STAGES, ventureToday, ventureMissing } from "@/data/ventures";
 import { VentureFilm } from "@/components/site/VentureFilm";
 import { Poster } from "@/components/site/Poster";
 import { Arrow } from "@/components/site/Arrow";
@@ -227,13 +227,13 @@ export default async function VenturePage({ params }: Params) {
             <div className="flex flex-col gap-3">
               <h3 className="label m-0">{c.today}</h3>
               <ul className="m-0 flex list-none flex-col gap-2 p-0">
-                {v.today.map((x) => <li key={x.fr} className="body small grid grid-cols-[16px_1fr] gap-2"><span aria-hidden="true">✓</span>{x[lang]}</li>)}
+                {ventureToday(v).map((x) => <li key={x.fr} className="body small grid grid-cols-[16px_1fr] gap-2"><span aria-hidden="true">✓</span>{x[lang]}</li>)}
               </ul>
             </div>
             <div className="flex flex-col gap-3">
               <h3 className="label m-0">{c.missing}</h3>
               <ul className="m-0 flex list-none flex-col gap-2 p-0">
-                {v.missing.map((x) => <li key={x.fr} className="body small grid grid-cols-[16px_1fr] gap-2"><span aria-hidden="true" className="muted">○</span>{x[lang]}</li>)}
+                {ventureMissing(v).map((x) => <li key={x.fr} className="body small grid grid-cols-[16px_1fr] gap-2"><span aria-hidden="true" className="muted">○</span>{x[lang]}</li>)}
               </ul>
             </div>
           </div>
