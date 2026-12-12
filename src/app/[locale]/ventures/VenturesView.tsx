@@ -6,6 +6,7 @@ import { ventures, CATEGORIES, type VentureCategory } from "@/data/ventures";
 import { Poster } from "@/components/site/Poster";
 import { Arrow } from "@/components/site/Arrow";
 import { ProgressBar } from "@/components/site/ProgressBar";
+import { NewsletterForm } from "@/components/site/NewsletterForm";
 import type { Lang } from "@/components/site/lang";
 
 const COPY = {
@@ -15,8 +16,6 @@ const COPY = {
     emptyTitle: "Aucune venture dans ce secteur pour l'instant.", emptyReset: "Voir toutes les ventures",
     moreTitle: "D'autres ventures sont en préparation.",
     moreP: "Recevez par e-mail l'annonce des prochains lancements, avant leur ouverture au public.",
-    email: "Votre e-mail", ph: "vous@exemple.com", subscribe: "S'abonner", sending: "Envoi…",
-    done: "C'est noté. Vous recevrez nos prochaines annonces.",
   },
   en: {
     sector: "Sector", all: "All", display: "Display", grid: "Grid", list: "List",
@@ -24,8 +23,6 @@ const COPY = {
     emptyTitle: "No venture in this sector yet.", emptyReset: "See all ventures",
     moreTitle: "More ventures are on the way.",
     moreP: "Get our next launches announced by email, before they open to the public.",
-    email: "Your email", ph: "you@example.com", subscribe: "Subscribe", sending: "Sending…",
-    done: "Noted. You'll receive our next announcements.",
   },
 };
 
@@ -109,42 +106,13 @@ export function VenturesView({ lang }: { lang: Lang }) {
 
 function Newsletter({ lang }: { lang: Lang }) {
   const c = COPY[lang];
-  const [email, setEmail] = useState("");
-  const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
-  const [error, setError] = useState("");
-
-  const submit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setState("sending");
-    const res = await fetch("/api/newsletter", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email }),
-    }).catch(() => null);
-    const data = await res?.json().catch(() => null);
-    if (res?.ok) return setState("done");
-    setError(data?.error ?? "");
-    setState("error");
-  };
-
   return (
     <div className="mt-6 grid items-center gap-8 rounded-[10px] bg-[var(--bg2)] p-8 md:grid-cols-[1fr_auto] md:p-10">
       <div className="flex flex-col gap-2">
         <span className="h3">{c.moreTitle}</span>
         <span className="body">{c.moreP}</span>
       </div>
-      {state === "done" ? (
-        <p role="status" className="body m-0 font-medium">{c.done}</p>
-      ) : (
-        <form onSubmit={submit} className="flex flex-col gap-2">
-          <div className="flex flex-col gap-2 sm:flex-row">
-            <label htmlFor="nl-email" className="sr-only">{c.email}</label>
-            <input id="nl-email" className="inp sm:w-[260px]" type="email" required autoComplete="email" placeholder={c.ph} value={email} onChange={(e) => setEmail(e.target.value)} />
-            <button type="submit" className="btn btn-p h-11" disabled={state === "sending"}>{state === "sending" ? c.sending : c.subscribe}</button>
-          </div>
-          {state === "error" && error && <p role="alert" className="error">{error}</p>}
-        </form>
-      )}
+      <NewsletterForm lang={lang} source="ventures" id="nl-email" />
     </div>
   );
 }

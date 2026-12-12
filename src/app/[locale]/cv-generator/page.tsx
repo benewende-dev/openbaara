@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useState, useRef } from "react";
 import { Link } from "@/i18n/routing";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
@@ -20,6 +20,7 @@ const uid = () => crypto.randomUUID();
 export default function CVGeneratorPage() {
   const t = useTranslations("cv");
   const tCommon = useTranslations("common");
+  const locale = useLocale();
   const previewRef = useRef<HTMLDivElement>(null);
   const photoInputRef = useRef<HTMLInputElement>(null);
 
@@ -136,7 +137,7 @@ export default function CVGeneratorPage() {
       const res = await fetch("/api/newsletter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, locale, source: "cv" }),
       });
       const json = await res.json();
       if (res.ok && json.success) {

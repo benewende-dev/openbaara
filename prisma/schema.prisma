@@ -420,3 +420,30 @@ model AuditLog {
   @@index([createdAt])
   @@map("audit_logs")
 }
+
+// ─── Newsletter ────────────────────────────────────────
+// Double confirmation : l'inscription reste « pending » tant que le lien reçu par e-mail
+// n'a pas été cliqué. Le jeton de désinscription est permanent : il figure dans chaque envoi.
+
+enum SubscriberStatus {
+  pending
+  confirmed
+  unsubscribed
+}
+
+model NewsletterSubscriber {
+  id               String           @id @default(cuid())
+  email            String           @unique
+  locale           String           @default("fr")
+  source           String? // accueil, ventures, cv
+  status           SubscriberStatus @default(pending)
+  confirmTokenHash String?          @unique
+  confirmSentAt    DateTime?
+  unsubToken       String           @unique
+  createdAt        DateTime         @default(now())
+  confirmedAt      DateTime?
+  unsubscribedAt   DateTime?
+
+  @@index([status, createdAt])
+  @@map("newsletter_subscribers")
+}

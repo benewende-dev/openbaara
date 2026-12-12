@@ -10,6 +10,7 @@ import { VentureCover } from "@/components/site/VentureCover";
 import { CountUp } from "@/components/site/CountUp";
 import { PointerGlow } from "@/components/site/PointerGlow";
 import { VentureSpotlight } from "@/components/site/VentureSpotlight";
+import { NewsletterForm } from "@/components/site/NewsletterForm";
 import { langOf } from "@/components/site/lang";
 
 const COPY = {
@@ -41,6 +42,9 @@ const COPY = {
     convictionLabel: "Notre conviction",
     bricksLabel: "Méthode",
     offersLabel: "Pour vous",
+    nlLabel: "Newsletter",
+    nlTitle: "Suivez la construction du studio.",
+    nlP: "Les nouveaux articles du Journal et l'annonce des prochaines ventures, directement dans votre boîte. Une confirmation par e-mail à l'inscription, une désinscription en un clic.",
     statVentures: "ventures dans le portefeuille",
     statRegion: "pays, une même monnaie : un seul marché régional",
     stagesLabel: "Étapes",
@@ -83,6 +87,9 @@ const COPY = {
     convictionLabel: "Our conviction",
     bricksLabel: "Method",
     offersLabel: "For you",
+    nlLabel: "Newsletter",
+    nlTitle: "Follow the studio as it builds.",
+    nlP: "New Journal articles and announcements of our next ventures, straight to your inbox. One confirmation email when you sign up, one click to unsubscribe.",
     statVentures: "ventures in the portfolio",
     statRegion: "countries, one shared currency: a single regional market",
     stagesLabel: "Stages",
@@ -266,6 +273,17 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
         </section>
       )}
+
+      <section className="wrap sec sec-top" aria-labelledby="nl-title">
+        <div data-reveal className="grid items-end gap-8 md:grid-cols-[1fr_auto] md:gap-16">
+          <div className="flex max-w-[640px] flex-col gap-4">
+            <p className="eyebrow">{c.nlLabel}</p>
+            <h2 id="nl-title" className="h2">{c.nlTitle}</h2>
+            <p className="body">{c.nlP}</p>
+          </div>
+          <NewsletterForm lang={lang} source="accueil" id="nl-home" />
+        </div>
+      </section>
 
       <section className="wrap sec flex flex-col gap-8">
         <p className="eyebrow" data-reveal>{c.offersLabel}</p>

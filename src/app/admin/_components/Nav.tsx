@@ -10,6 +10,7 @@ const ITEMS: [href: string, label: string][] = [
   ["/admin/catalogue", "Forfaits et produits"],
   ["/admin/cours", "Cours de l'Academy"],
   ["/admin/articles", "Articles du Journal"],
+  ["/admin/newsletter", "Newsletter"],
   ["/admin/promos", "Codes promo"],
   ["/admin/journal", "Journal d'audit"],
   ["/admin/equipe", "Équipe et accès"],
