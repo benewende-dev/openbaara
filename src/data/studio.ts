@@ -45,7 +45,7 @@ export const VALUE: Item[] = [
  * à compléter dès que le document officiel est disponible.
  */
 export const COMPANY = {
-  name: "OpenBaara",
+  name: "Open Baara Corp",
   legalForm: "SASU" as string | null,
   /** Tant que l'immatriculation n'est pas faite, le site l'indique à côté de la raison sociale. */
   registered: false,
