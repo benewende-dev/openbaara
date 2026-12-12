@@ -68,6 +68,12 @@ export const FOUNDER = {
   links: [] as { label: string; href: string }[],
 };
 
+/**
+ * La région vue comme un seul marché : les pays qui partagent le franc CFA
+ * d'Afrique de l'Ouest et ses rails de paiement communs.
+ */
+export const REGION_COUNTRIES = 8;
+
 /** Villes où les ventures opèrent ou se préparent, avec les ventures concernées. */
 export const MARKETS: { city: T; country: T; ventures: string[] }[] = [
   { city: { fr: "Abidjan", en: "Abidjan" }, country: { fr: "Côte d'Ivoire", en: "Côte d'Ivoire" }, ventures: ["djazzi", "colisgo", "jemabi", "djazzi-entreprise"] },

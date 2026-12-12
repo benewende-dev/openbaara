@@ -29,6 +29,11 @@ export type Venture = {
    * ou null si ce plan n'est pas chiffré (on compte alors la moitié de l'étape).
    */
   progress: { within: number | null; basis: T };
+  /**
+   * Jalons de l'étape en cours, tirés de ce qui existe et de ce qui manque dans le dépôt.
+   * Quand le plan de la venture n'est pas chiffré, ils mesurent la part réalisée de l'étape.
+   */
+  milestones: { t: T; done: boolean }[];
   /** Bouton principal de la fiche. */
   cta: "site" | "demo" | "waitlist" | "notify";
   sector: T;
@@ -52,6 +57,7 @@ export type Venture = {
 };
 
 const t = (fr: string, en: string): T => ({ fr, en });
+const m = (done: boolean, fr: string, en: string) => ({ t: t(fr, en), done });
 const i = (tfr: string, ten: string, dfr: string, den: string): Item => ({ t: t(tfr, ten), d: t(dfr, den) });
 
 export const CATEGORIES: { id: VentureCategory; label: T }[] = [
@@ -75,11 +81,22 @@ export const PROGRESS_DATE = new Date("2026-11-06T00:00:00Z");
 
 /**
  * Avancement d'une venture, de 0 à 100 % : chaque étape franchie compte pour 20 %,
- * plus la part réalisée de l'étape en cours (la moitié si elle n'est pas mesurée).
+ * plus la part réalisée de l'étape en cours, mesurée dans le plan de la venture
+ * (tâches, tickets) ou, à défaut, par ses jalons atteints.
  */
-export function ventureProgress(v: Venture): { pct: number; estimated: boolean } {
-  const within = v.progress.within ?? 0.5;
-  return { pct: Math.round((v.stageIdx + Math.min(1, Math.max(0, within))) * 20), estimated: v.progress.within === null };
+export function ventureProgress(v: Venture): { pct: number; within: number; done: number; total: number; measured: "plan" | "milestones" } {
+  const done = v.milestones.filter((x) => x.done).length;
+  const total = v.milestones.length;
+  const raw = v.progress.within ?? (total ? done / total : 0);
+  const within = Math.min(1, Math.max(0, raw));
+  return { pct: Math.round((v.stageIdx + within) * 20), within, done, total, measured: v.progress.within === null ? "milestones" : "plan" };
+}
+
+/** Couleur d'accent d'une venture : sa couleur de marque si elle est colorée, sinon l'encre du site (marques en noir et blanc). */
+export function ventureAccent(v: Venture): string {
+  const n = parseInt(v.color.slice(1), 16);
+  const rgb = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  return Math.max(...rgb) - Math.min(...rgb) > 80 ? v.color : "var(--fg)";
 }
 
 export const ventures: Venture[] = [
@@ -104,6 +121,15 @@ export const ventures: Venture[] = [
         "Public beta: downloadable Mac and Windows apps that update themselves, accounts and plans online. The commercial launch follows the company's incorporation.",
       ),
     },
+    milestones: [
+      m(true, "Site, comptes et forfaits en ligne", "Website, accounts and plans online"),
+      m(true, "Apps Mac et Windows en bêta, avec mise à jour automatique", "Mac and Windows apps in beta, with automatic updates"),
+      m(true, "Un agent par personne dans le cloud, avec mémoire et fichiers", "One cloud agent per person, with memory and files"),
+      m(true, "Forfaits et crédits médias publiés", "Plans and media credits published"),
+      m(false, "Création d'OpenBaara SASU", "Incorporation of OpenBaara SASU"),
+      m(false, "L'app téléphone", "The phone app"),
+      m(false, "Le lancement commercial", "The commercial launch"),
+    ],
     cta: "site",
     sector: t("Intelligence artificielle", "Artificial intelligence"),
     market: t("Afrique de l'Ouest d'abord, ouvert au monde", "West Africa first, open to the world"),
@@ -187,6 +213,13 @@ export const ventures: Venture[] = [
         "67 of 97 tasks done in the specified work packages. VTC prototype: not yet ready for a real pilot.",
       ),
     },
+    milestones: [
+      m(true, "Applications client, chauffeur et partenaire, back-office et API", "Customer, driver and partner apps, back office and API"),
+      m(true, "Livraison (moto, cargo) et commerce intégrés au code", "Delivery (motorbike, cargo) and commerce in the code"),
+      m(true, "Sauvegarde et restauration exercées, supervision et procédure d'incident", "Backup and restore rehearsed, monitoring and incident procedure"),
+      m(false, "Lots fiabilité et expérience VTC, presque terminés", "Reliability and VTC experience packages, nearly done"),
+      m(false, "Validation des parcours sur le terrain avant le pilote", "Field validation of the journeys before the pilot"),
+    ],
     cta: "waitlist",
     sector: t("Mobilité et commerce", "Mobility and commerce"),
     market: t("Burkina Faso, Mali, Niger ; pilote à Ouagadougou", "Burkina Faso, Mali, Niger; pilot in Ouagadougou"),
@@ -265,6 +298,13 @@ export const ventures: Venture[] = [
         "144 of 426 items done in the roadmap to launch. Vendor sign-up is built; the catalogue and ordering are not yet.",
       ),
     },
+    milestones: [
+      m(true, "Application iOS, Android et ordinateur sur une seule base de code", "iOS, Android and desktop app on a single codebase"),
+      m(true, "Système de design et bibliothèque de composants, 287 tests", "Design system and component library, 287 tests"),
+      m(true, "Inscription vendeur, file de validation, envoi des pièces et connexion par code", "Vendor sign-up, review queue, document upload and code sign-in"),
+      m(false, "Catalogue, panier et commande", "Catalogue, basket and ordering"),
+      m(false, "Paiement et reversement aux vendeurs", "Payment and payouts to vendors"),
+    ],
     cta: "notify",
     sector: t("Mode et accessoires", "Fashion and accessories"),
     market: t("Ouagadougou, puis Abidjan et Dakar ; diaspora", "Ouagadougou, then Abidjan and Dakar; diaspora"),
@@ -341,6 +381,14 @@ export const ventures: Venture[] = [
         "Vision, architecture and ten V1 specifications written, in draft. No code yet.",
       ),
     },
+    milestones: [
+      m(true, "Vision et offres rédigées", "Vision and offers written"),
+      m(true, "Architecture rédigée", "Architecture written"),
+      m(true, "Dix spécifications de la V1, en brouillon", "Ten V1 specifications, in draft"),
+      m(true, "Modèle de menace et sécurité spécifiés", "Threat model and security specified"),
+      m(false, "Spécifications de la V1 validées", "V1 specifications approved"),
+      m(false, "Partenaires bancaires agréés", "Licensed banking partners"),
+    ],
     cta: "waitlist",
     sector: t("Finance", "Finance"),
     market: t("Diaspora du Burkina Faso, du Mali et du Niger, puis l'UEMOA", "Diaspora of Burkina Faso, Mali and Niger, then WAEMU"),
@@ -417,6 +465,13 @@ export const ventures: Venture[] = [
         "Image, video, cinema, audio and avatar studios built from March to September 2026 (under the working name wenastudio) and already put online once. To be relaunched under the Jelia brand.",
       ),
     },
+    milestones: [
+      m(true, "Studios image, vidéo, cinéma, audio et avatars construits", "Image, video, cinema, audio and avatar studios built"),
+      m(true, "Identité de marque, campagnes et publication sur les réseaux", "Brand identity, campaigns and social publishing"),
+      m(true, "Crédits, paiements locaux et boutique", "Credits, local payments and shop"),
+      m(true, "Première mise en ligne, sous un autre nom", "First release, under another name"),
+      m(false, "La nouvelle marque Jelia et sa mise en ligne", "The new Jelia brand and its release"),
+    ],
     cta: "waitlist",
     sector: t("Création et IA", "Creation and AI"),
     market: t("Afrique francophone, puis le monde", "French-speaking Africa, then the world"),
@@ -493,6 +548,13 @@ export const ventures: Venture[] = [
         "Start of build: 0 of 15 tickets closed. Delivery rules have been extracted from Sahely and tested; no ColisGo app works yet.",
       ),
     },
+    milestones: [
+      m(true, "Spécification produit, parcours, modèle de données et critères de lancement", "Product spec, journeys, data model and launch criteria"),
+      m(true, "Règles de livraison extraites de Sahely et testées", "Delivery rules extracted from Sahely and tested"),
+      m(false, "Applications client et livreur", "Customer and courier apps"),
+      m(false, "Console d'exploitation", "Operations console"),
+      m(false, "Paiement", "Payment"),
+    ],
     cta: "notify",
     sector: t("Logistique", "Logistics"),
     market: t("Abidjan", "Abidjan"),
@@ -572,6 +634,12 @@ export const ventures: Venture[] = [
         "Platform built and tested (isolation, knowledge, agents, channels, monitoring). Billing is missing. Paused.",
       ),
     },
+    milestones: [
+      m(true, "Backend et console web, tests sur deux bases de données", "Backend and web console, tested on two databases"),
+      m(true, "Cloisonnement, comptes, rôles, authentification unique et journal d'audit", "Isolation, accounts, roles, single sign-on and audit log"),
+      m(true, "Connecteurs, recherche avec citations, agents, packs métier et canaux", "Connectors, cited search, agents, business packs and channels"),
+      m(false, "L'encaissement, en monnaie locale", "Billing, in local currency"),
+    ],
     cta: "demo",
     sector: t("Intelligence artificielle", "Artificial intelligence"),
     market: t("Afrique francophone", "French-speaking Africa"),

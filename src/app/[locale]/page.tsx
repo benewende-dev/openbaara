@@ -1,8 +1,15 @@
+import { Fragment, type CSSProperties } from "react";
 import { Link } from "@/i18n/routing";
-import { ventures } from "@/data/ventures";
-import { BRICKS } from "@/data/studio";
-import { Poster } from "@/components/site/Poster";
+import { STAGES, ventureAccent, ventureProgress, ventures } from "@/data/ventures";
+import { BRICKS, REGION_COUNTRIES } from "@/data/studio";
+import { listPublished, localize } from "@/lib/journal/articles";
+import { CATEGORIES as JOURNAL_CATEGORIES } from "@/lib/journal/format";
 import { Arrow } from "@/components/site/Arrow";
+import { Poster } from "@/components/site/Poster";
+import { VentureCover } from "@/components/site/VentureCover";
+import { CountUp } from "@/components/site/CountUp";
+import { PointerGlow } from "@/components/site/PointerGlow";
+import { VentureSpotlight } from "@/components/site/VentureSpotlight";
 import { langOf } from "@/components/site/lang";
 
 const COPY = {
@@ -31,6 +38,22 @@ const COPY = {
     investorSpace: "L'espace investisseurs",
     academy: "Des formations à l'IA appliquée et au produit, enseignées par l'équipe qui construit les ventures, à partir de cas réels.",
     services: "Sites, boutiques en ligne, applications et agents IA, construits pour vous par l'équipe du studio.",
+    convictionLabel: "Notre conviction",
+    bricksLabel: "Méthode",
+    offersLabel: "Pour vous",
+    statVentures: "ventures dans le portefeuille",
+    statRegion: "pays, une même monnaie : un seul marché régional",
+    stagesLabel: "Étapes",
+    stagesTitle: "Du problème au marché.",
+    stagesP: "Chaque venture franchit cinq étapes et ne passe à la suivante qu'une fois les critères de la précédente atteints. Voici où en est le portefeuille aujourd'hui.",
+    stageEmpty: "Prochaine étape",
+    journalLabel: "Journal",
+    journalTitle: "Ce que nous apprenons en construisant.",
+    journalAll: "Tout le journal",
+    read: "Lire",
+    statBricks: "briques techniques partagées",
+    academyTags: ["IA appliquée", "Produit", "Cas réels"],
+    servicesTags: ["Sites", "Boutiques en ligne", "Applications", "Agents IA"],
   },
   en: {
     title: "We build West Africa's technology companies.",
@@ -57,31 +80,72 @@ const COPY = {
     investorSpace: "The investor space",
     academy: "Training in applied AI and product, taught by the team that builds the ventures, based on real cases.",
     services: "Websites, online stores, apps and AI agents, built for you by the studio team.",
+    convictionLabel: "Our conviction",
+    bricksLabel: "Method",
+    offersLabel: "For you",
+    statVentures: "ventures in the portfolio",
+    statRegion: "countries, one shared currency: a single regional market",
+    stagesLabel: "Stages",
+    stagesTitle: "From problem to market.",
+    stagesP: "Every venture goes through five stages and only moves on once the criteria of the previous one are met. Here is where the portfolio stands today.",
+    stageEmpty: "Next stage",
+    journalLabel: "Journal",
+    journalTitle: "What we learn as we build.",
+    journalAll: "The whole journal",
+    read: "Read",
+    statBricks: "shared technical building blocks",
+    academyTags: ["Applied AI", "Product", "Real cases"],
+    servicesTags: ["Websites", "Online stores", "Apps", "AI agents"],
   },
 };
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const lang = await langOf(params);
   const c = COPY[lang];
-  const [first, ...more] = ventures;
-  const rest = more.slice(0, 3);
+  const furthest = Math.max(...ventures.map((v) => v.stageIdx));
+  const latest = await listPublished()
+    .then((all) => all.slice(0, 3).map((a) => localize(a, lang)))
+    .catch(() => []);
+  const date = new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "fr-FR", { dateStyle: "long", timeZone: "Africa/Abidjan" });
+  const byStage = STAGES.map((st, idx) => ({ label: st[lang], n: ventures.filter((v) => v.stageIdx === idx).length })).filter((x) => x.n > 0);
+  const stagesLine = byStage
+    .slice()
+    .reverse()
+    .map((x) => `${x.n} ${lang === "fr" ? "en" : "in"} ${x.label.toLowerCase()}`)
+    .join(" · ");
 
   return (
     <>
-      <section className="wrap g-hero pt-16 md:pt-[88px] pb-14 md:pb-24">
-        <h1 className="h1 fade">{c.title}</h1>
-        <div className="fade f1 flex flex-col gap-6 pb-2">
-          <p className="lead">{c.lead}</p>
-          <div className="flex flex-wrap items-center gap-5">
-            <Link href="/ventures" className="btn btn-p">{c.seeVentures}</Link>
-            <Link href="/investisseurs" className="link">{c.invest} <Arrow /></Link>
+      <PointerGlow />
+      <section className="wrap pt-16 md:pt-[104px] pb-12 md:pb-16 flex flex-col gap-12 md:gap-16">
+        <div className="g-hero">
+          <h1 className="h1 h1-xl words">
+            {c.title.split(" ").map((w, n) => (
+              <Fragment key={n}><span className="w"><span style={{ animationDelay: `${0.05 + n * 0.045}s` }}>{w}</span></span>{" "}</Fragment>
+            ))}
+          </h1>
+          <div className="fade f3 flex flex-col gap-7 pb-2">
+            <p className="lead">{c.lead}</p>
+            <div className="flex flex-wrap items-center gap-5">
+              <Link href="/ventures" className="btn btn-p btn-lg">{c.seeVentures}</Link>
+              <Link href="/investisseurs" className="link">{c.invest} <Arrow /></Link>
+            </div>
           </div>
+        </div>
+        <div className="stats fade f4">
+          <div><CountUp value={ventures.length} /><span className="k">{c.statVentures}</span></div>
+          <div><CountUp value={byStage.length} /><span className="k">{stagesLine}</span></div>
+          <div><CountUp value={REGION_COUNTRIES} /><span className="k">{c.statRegion}</span></div>
+          <div><CountUp value={BRICKS.length} /><span className="k">{c.statBricks}</span></div>
         </div>
       </section>
 
-      <section className="wrap sec g-2 items-start">
-        <h2 className="h2" data-reveal style={{ fontSize: "clamp(30px, 3.8vw, 44px)", lineHeight: 1.1 }}>{c.conviction}</h2>
-        <div data-reveal className="flex flex-col gap-5">
+      <section className="wrap sec pt-8 md:pt-16 g-2 items-start">
+        <div data-reveal className="flex flex-col gap-6">
+          <p className="eyebrow">{c.convictionLabel}</p>
+          <p className="statement-xl font-semibold" style={{ textWrap: "balance" }}>{c.conviction}</p>
+        </div>
+        <div data-reveal className="flex flex-col gap-5 md:pt-10">
           <p className="lead">{c.convictionP[0]}</p>
           <p className="body">{c.convictionP[1]}</p>
           <p className="body">{c.convictionP[2]}</p>
@@ -91,51 +155,74 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       <section className="wrap sec flex flex-col gap-10">
         <div data-reveal className="flex flex-wrap items-end justify-between gap-6">
-          <div className="flex flex-col gap-3">
-            <h2 className="h2">{c.portfolio}</h2>
+          <div className="flex flex-col gap-4">
+            <p className="eyebrow">{c.portfolio}</p>
+            <h2 className="h2">{c.all(ventures.length)}</h2>
             <p className="body">{c.portfolioP(ventures.length, c.sectors)}</p>
           </div>
-          <Link href="/ventures" className="link">{c.all(ventures.length)} <Arrow /></Link>
+          <Link href="/ventures" className="link">{c.seeVentures} <Arrow /></Link>
         </div>
-        <div className="g-feature">
-          <article data-reveal className="flex flex-col gap-4 md:row-span-3">
-            <Link href={`/ventures/${first.slug}`} className="no-underline" tabIndex={-1} aria-hidden="true">
-              <Poster color={first.color} name={first.name} ratio="4/3.4" size="lg" />
-            </Link>
-            <div className="flex items-start justify-between gap-6">
-              <div className="flex flex-col gap-1.5">
-                <Link href={`/ventures/${first.slug}`} className="h3 link" style={{ fontSize: 26 }}>{first.name}</Link>
-                <p className="body">{first.line[lang]}</p>
-              </div>
-              <span className="small muted whitespace-nowrap pt-1.5">{first.stage[lang]}</span>
-            </div>
-          </article>
-          {rest.map((v) => (
-            <article key={v.slug} data-reveal className="g-row items-start border-b border-[var(--line)] pb-5">
-              <Link href={`/ventures/${v.slug}`} className="no-underline" tabIndex={-1} aria-hidden="true">
-                <Poster color={v.color} name={v.name} ratio="4/3" size="sm" />
-              </Link>
-              <div className="flex flex-col gap-1.5 pt-0.5">
-                <Link href={`/ventures/${v.slug}`} className="h3 link self-start">{v.name}</Link>
-                <span className="small muted">{v.sector[lang]}, {v.stage[lang].toLowerCase()}</span>
-                <p className="body small mt-1">{v.line[lang]}</p>
-              </div>
-            </article>
-          ))}
+        <div data-reveal>
+          <VentureSpotlight
+            lang={lang}
+            items={ventures.map((v) => ({
+              slug: v.slug,
+              name: v.name,
+              sector: v.sector[lang],
+              line: v.line[lang],
+              stage: v.stage[lang],
+              pct: ventureProgress(v).pct,
+              stageIdx: v.stageIdx,
+              within: ventureProgress(v).within,
+              accent: ventureAccent(v),
+              paused: Boolean(v.paused),
+              cover: <VentureCover venture={v} ratio="4/5" size="md" />,
+            }))}
+          />
         </div>
+      </section>
+
+      <section className="wrap sec sec-top flex flex-col gap-10">
+        <div data-reveal className="flex max-w-[760px] flex-col gap-4">
+          <p className="eyebrow">{c.stagesLabel}</p>
+          <h2 className="h2">{c.stagesTitle}</h2>
+          <p className="body">{c.stagesP}</p>
+        </div>
+        <ol className="steps" style={{ "--reach": (furthest + 0.5) / STAGES.length } as CSSProperties}>
+          {STAGES.map((st, idx) => {
+            const here = ventures.filter((v) => v.stageIdx === idx);
+            return (
+              <li key={st.fr} data-reveal className={idx <= furthest ? "on" : undefined}>
+                <span className="mono muted">{String(idx + 1).padStart(2, "0")}</span>
+                <span className="h3">{st[lang]}</span>
+                {here.length > 0 ? (
+                  <ul>
+                    {here.map((v) => (
+                      <li key={v.slug}><Link href={`/ventures/${v.slug}`}>{v.name}</Link></li>
+                    ))}
+                  </ul>
+                ) : (
+                  <span className="small muted">{c.stageEmpty}</span>
+                )}
+              </li>
+            );
+          })}
+        </ol>
       </section>
 
       <section className="band">
         <div className="wrap g-2 py-20 md:py-28">
           <div data-reveal className="flex flex-col gap-6">
+            <p className="eyebrow">{c.bricksLabel}</p>
             <h2 className="h2">{c.bricksTitle}</h2>
             <p className="lead">{c.bricksP}</p>
             <Link href="/societe#methode" className="link self-start">{c.method} <Arrow /></Link>
           </div>
-          <dl data-reveal className="g-dl content-start">
-            {BRICKS.map((b) => (
-              <div key={b.t.fr} className="flex flex-col gap-2 border-t border-[var(--line2)] pt-4">
-                <dt className="font-semibold">{b.t[lang]}</dt>
+          <dl className="g-dl content-start">
+            {BRICKS.map((b, n) => (
+              <div key={b.t.fr} data-reveal className="flex flex-col gap-2 border-t border-[var(--line2)] pt-4">
+                <span className="mono muted">{String(n + 1).padStart(2, "0")}</span>
+                <dt className="font-semibold text-[17px]">{b.t[lang]}</dt>
                 <dd className="body small m-0">{b.d[lang]}</dd>
               </div>
             ))}
@@ -156,21 +243,46 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      <section className="wrap sec grid gap-10 md:grid-cols-2 md:gap-5">
-        <Link href="/academy" data-reveal className="flex flex-col gap-4 no-underline">
-          <Poster color="#3A3A40" name="Academy" ratio="16/10" />
-          <span className="flex flex-col gap-1.5">
-            <span className="h3">Academy</span>
+      {latest.length > 0 && (
+        <section className="wrap sec flex flex-col gap-10">
+          <div data-reveal className="flex flex-wrap items-end justify-between gap-6">
+            <div className="flex flex-col gap-4">
+              <p className="eyebrow">{c.journalLabel}</p>
+              <h2 className="h2">{c.journalTitle}</h2>
+            </div>
+            <Link href="/journal" className="link">{c.journalAll} <Arrow /></Link>
+          </div>
+          <div className="grid gap-5 md:grid-cols-3">
+            {latest.map((a) => (
+              <Link key={a.id} href={`/journal/${a.slug}`} data-reveal className="offer note">
+                <span className="small muted">
+                  <time dateTime={a.publishedAt!.toISOString()}>{date.format(a.publishedAt!)}</time> · {JOURNAL_CATEGORIES[a.category]?.[lang]}
+                </span>
+                <span className="h3" lang={a.lang}>{a.title}</span>
+                <span className="body" lang={a.lang}>{a.excerpt}</span>
+                <span className="link small mt-auto">{c.read} <Arrow /></span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section className="wrap sec flex flex-col gap-8">
+        <p className="eyebrow" data-reveal>{c.offersLabel}</p>
+        <div className="grid gap-5 md:grid-cols-2">
+          <Link href="/academy" data-reveal className="offer">
+            <Poster color="#3A3A40" name="Academy" ratio="16/10" />
+            <span className="h3">Academy <span className="arr" aria-hidden="true">→</span></span>
             <span className="body">{c.academy}</span>
-          </span>
-        </Link>
-        <Link href="/services" data-reveal className="flex flex-col gap-4 no-underline">
-          <Poster color="#1D6B52" name="Services" ratio="16/10" />
-          <span className="flex flex-col gap-1.5">
-            <span className="h3">Services</span>
+            <ul>{c.academyTags.map((x) => <li key={x}>{x}</li>)}</ul>
+          </Link>
+          <Link href="/services" data-reveal className="offer">
+            <Poster color="#1D6B52" name="Services" ratio="16/10" />
+            <span className="h3">Services <span className="arr" aria-hidden="true">→</span></span>
             <span className="body">{c.services}</span>
-          </span>
-        </Link>
+            <ul>{c.servicesTags.map((x) => <li key={x}>{x}</li>)}</ul>
+          </Link>
+        </div>
       </section>
     </>
   );
