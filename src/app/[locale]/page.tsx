@@ -12,9 +12,6 @@ import { PointerGlow } from "@/components/site/PointerGlow";
 import { VentureSpotlight } from "@/components/site/VentureSpotlight";
 import { langOf } from "@/components/site/lang";
 
-/** Les derniers articles du journal sont relus toutes les cinq minutes. */
-export const revalidate = 300;
-
 const COPY = {
   fr: {
     title: "Nous bâtissons les entreprises technologiques de l'Afrique de l'Ouest.",
