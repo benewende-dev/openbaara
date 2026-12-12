@@ -136,7 +136,7 @@ export const ventures: Venture[] = [
       s(true, "Un agent par personne dans le cloud, avec mémoire et fichiers", "One agent per person in the cloud, with memory and files"),
       x(true, "Médias, Studio Motion, réunions, tâches planifiées, Espaces et connecteurs", "Media, Studio Motion, meetings, scheduled tasks, Spaces and connectors"),
       s(true, "Forfaits et crédits médias publiés", "Plans and media credits published"),
-      s(false, "La création d'OpenBaara SASU", "The incorporation of OpenBaara SASU"),
+      s(false, "La création d'Open Baara Corp SASU", "The incorporation of Open Baara Corp SASU"),
       s(false, "Le lancement commercial, juste après", "The commercial launch, right after"),
       s(false, "L'app téléphone", "The phone app"),
     ],
@@ -144,7 +144,7 @@ export const ventures: Venture[] = [
     sector: t("Intelligence artificielle", "Artificial intelligence"),
     market: t("Afrique de l'Ouest d'abord, ouvert au monde", "West Africa first, open to the world"),
     stage: t("Pilote : bêta publique", "Pilot: public beta"),
-    next: t("Lancement commercial, dès la création d'OpenBaara SASU", "Commercial launch, once OpenBaara SASU is incorporated"),
+    next: t("Lancement commercial, dès la création d'Open Baara Corp SASU", "Commercial launch, once Open Baara Corp SASU is incorporated"),
     line: t(
       "Un assistant IA qui agit pour vous : il écrit, cherche, crée des images, des vidéos, des voix et de la musique, et mène vos tâches jusqu'au bout. Vous validez avant chaque envoi.",
       "An AI assistant that acts for you: it writes, searches, creates images, videos, voices and music, and sees your tasks through. You approve before anything is sent.",
