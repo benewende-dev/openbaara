@@ -7,6 +7,8 @@ import { getMessages } from "next-intl/server";
 import { locales } from "@/i18n/config";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { PreviewBanner } from "@/components/layout/PreviewBanner";
+import { PREVIEW } from "@/data/studio";
 import { CartProvider } from "@/features/store/CartContext";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import { CartDrawer } from "@/components/store/CartDrawer";
@@ -42,7 +44,8 @@ export async function generateMetadata({
       locale: locale === "en" ? "en_US" : "fr_FR",
       siteName: "OpenBaara",
     },
-    robots: { index: true, follow: true },
+    // En aperçu, le site reste visible mais n'est pas indexé par les moteurs de recherche.
+    robots: PREVIEW ? { index: false, follow: false } : { index: true, follow: true },
   };
 }
 
@@ -90,6 +93,7 @@ export default async function LocaleLayout({
         <ThemeProvider>
           <NextIntlClientProvider messages={messages}>
             <CartProvider>
+              <PreviewBanner locale={locale} />
               <Navbar />
               <main className="flex-1">{children}</main>
               <Footer />
