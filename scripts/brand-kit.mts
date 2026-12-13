@@ -106,7 +106,7 @@ await pdf(join(P, "carte-de-visite-verso.pdf"), card, (d) => {
   const h = logoSvg({ lockup: "horizontal", color: K }); const w = mm(30);
   SVGtoPDF(d, h, x, top, { width: w, height: (w * sizeOf(h, 100)) / 100 });
   let y = bleed + mm(27);
-  d.font("Geist-SemiBold").fontSize(8.5).fillColor(K).text("Yannick Benewende Rapadamnaba", x, y, { lineBreak: false });
+  d.font("Geist-SemiBold").fontSize(8.5).fillColor(K).text("Benewende Yannick Rapadamnaba", x, y, { lineBreak: false });
   d.font("Geist").fontSize(7).fillColor(GREY).text("Fondateur et président", x, y + 11, { lineBreak: false });
   y = bleed + mm(41);
   d.font("Geist").fontSize(7).fillColor(K);
@@ -123,7 +123,7 @@ await pdf(join(P, "papier-en-tete-A4.pdf"), "A4" as any, (d) => {
 // Signature e-mail (le logo est servi par le site une fois en ligne).
 writeFileSync(join(P, "signature-email.html"), `<table cellpadding="0" cellspacing="0" style="font-family:Helvetica,Arial,sans-serif;color:#0A0A0A;font-size:13px;line-height:1.5">
   <tr><td style="padding-bottom:10px"><img src="https://openbaara.com/brand/openbaara-horizontal-noir-1000px.png" alt="OpenBaara" width="150" style="display:block"></td></tr>
-  <tr><td><strong>Yannick Benewende Rapadamnaba</strong><br><span style="color:#6B6B72">Fondateur et président</span></td></tr>
+  <tr><td><strong>Benewende Yannick Rapadamnaba</strong><br><span style="color:#6B6B72">Fondateur et président</span></td></tr>
   <tr><td style="padding-top:8px"><a href="mailto:contact@openbaara.com" style="color:#0A0A0A">contact@openbaara.com</a> · <a href="https://openbaara.com" style="color:#0A0A0A">openbaara.com</a><br><span style="color:#6B6B72">Abidjan, Côte d'Ivoire</span></td></tr>
 </table>
 `);

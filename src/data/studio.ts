@@ -53,18 +53,18 @@ export const COMPANY = {
   city: "Abidjan, Côte d'Ivoire",
   rccm: null as string | null,
   capitalXof: null as number | null,
-  president: "Yannick Benewende Rapadamnaba",
+  president: "Benewende Yannick Rapadamnaba",
   site: "openbaara.com",
   email: "contact@openbaara.com",
 };
 
 export const FOUNDER = {
-  name: "Yannick Benewende Rapadamnaba",
+  name: "Benewende Yannick Rapadamnaba",
   role: { fr: "Fondateur et président", en: "Founder and chairman" },
   /** Biographie à fournir : la section l'affiche dès qu'elle est remplie. */
   bio: {
-    fr: "Yannick Benewende Rapadamnaba est le fondateur et président d'OpenBaara. Développeur autodidacte, il a d'abord mené plusieurs activités entrepreneuriales, qui lui ont donné le sens du terrain et de l'exécution. Depuis 2020, il se consacre à l'intelligence artificielle. Il a conçu et développé seul Djazzi, la première venture du studio, aujourd'hui en bêta publique sur Mac et Windows. Installé à Abidjan, il dirige le studio et conçoit les produits de ses sept ventures.",
-    en: "Yannick Benewende Rapadamnaba is the founder and chairman of OpenBaara. A self-taught developer, he first ran several businesses, which gave him a feel for the field and for execution. Since 2020, he has devoted himself to artificial intelligence. He single-handedly designed and built Djazzi, the studio's first venture, now in public beta on Mac and Windows. Based in Abidjan, he leads the studio and designs the products of its seven ventures.",
+    fr: "Benewende Yannick Rapadamnaba est le fondateur et président d'OpenBaara. Développeur autodidacte, il a d'abord mené plusieurs activités entrepreneuriales, qui lui ont donné le sens du terrain et de l'exécution. Depuis 2020, il se consacre à l'intelligence artificielle. Il a conçu et développé seul Djazzi, la première venture du studio, aujourd'hui en bêta publique sur Mac et Windows. Installé à Abidjan, il dirige le studio et conçoit les produits de ses sept ventures.",
+    en: "Benewende Yannick Rapadamnaba is the founder and chairman of OpenBaara. A self-taught developer, he first ran several businesses, which gave him a feel for the field and for execution. Since 2020, he has devoted himself to artificial intelligence. He single-handedly designed and built Djazzi, the studio's first venture, now in public beta on Mac and Windows. Based in Abidjan, he leads the studio and designs the products of its seven ventures.",
   } as { fr: string; en: string } | null,
   /** Portrait à fournir (fichier dans public/, ex. "/equipe/fondateur.jpg", format 4:5). */
   photo: null as string | null,
