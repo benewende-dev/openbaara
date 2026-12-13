@@ -5,13 +5,13 @@ const TEXT = {
   en: { tag: "Preview", body: "The OpenBaara website is being finalised. Official launch coming soon." },
 };
 
-/** Bandeau discret affiché tant que le site est en aperçu (voir PREVIEW). */
+/** Bandeau bien visible affiché tant que le site est en aperçu (voir PREVIEW). */
 export function PreviewBanner({ locale }: { locale: string }) {
   if (!PREVIEW) return null;
   const t = TEXT[locale === "en" ? "en" : "fr"];
   return (
-    <div role="note" className="border-b border-[var(--line)] bg-[var(--bg2)] px-4 py-2 text-center text-[13px] leading-snug text-[var(--muted)]">
-      <span className="font-medium text-[var(--fg)]">{t.tag}</span>
+    <div role="note" className="bg-[#F5B000] px-4 py-2.5 text-center text-[14px] font-medium leading-snug text-[#121214]">
+      <span className="font-semibold uppercase tracking-wide">{t.tag}</span>
       <span aria-hidden="true"> · </span>
       {t.body}
     </div>
