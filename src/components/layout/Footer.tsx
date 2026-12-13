@@ -5,6 +5,7 @@ import { Link } from "@/i18n/routing";
 import { Logo } from "@/components/layout/Logo";
 import { useTheme, type ThemePref } from "@/components/layout/ThemeProvider";
 import { LINKS } from "@/lib/constants";
+import { SocialLink } from "@/components/layout/SocialIcon";
 
 const COPY = {
   fr: {
@@ -63,9 +64,9 @@ export function Footer() {
           <a href={`mailto:${LINKS.email}`} className="small link self-start">
             {LINKS.email}
           </a>
-          <a href={LINKS.x} target="_blank" rel="noopener" className="small link self-start">
-            X · {LINKS.xHandle}
-          </a>
+          <span className="-ml-2 flex">
+            <SocialLink network="x" href={LINKS.x} label={`X (${LINKS.xHandle})`} />
+          </span>
         </div>
         <nav aria-label={c.studio} className="small flex flex-col items-start gap-2.5">
           <span className="label">{c.studio}</span>
