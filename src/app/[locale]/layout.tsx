@@ -44,6 +44,7 @@ export async function generateMetadata({
       locale: locale === "en" ? "en_US" : "fr_FR",
       siteName: "OpenBaara",
     },
+    twitter: { site: "@openbaara", creator: "@benewendedev" },
     // En aperçu, le site reste visible mais n'est pas indexé par les moteurs de recherche.
     robots: PREVIEW ? { index: false, follow: false } : { index: true, follow: true },
   };
@@ -82,6 +83,16 @@ export default async function LocaleLayout({
               "name": "OpenBaara",
               "url": "https://openbaara.com",
               "logo": "https://openbaara.com/icon-512.png",
+              "sameAs": ["https://x.com/openbaara"],
+              "founder": {
+                "@type": "Person",
+                "name": "Benewende Yannick Rapadamnaba",
+                "sameAs": [
+                  "https://www.linkedin.com/in/benewende-yannick-rapadamnaba-7744623b5",
+                  "https://x.com/benewendedev",
+                  "https://github.com/benewende-dev"
+                ]
+              },
               "address": {
                 "@type": "PostalAddress",
                 "addressLocality": "Abidjan",

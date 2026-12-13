@@ -63,6 +63,9 @@ export function Footer() {
           <a href={`mailto:${LINKS.email}`} className="small link self-start">
             {LINKS.email}
           </a>
+          <a href={LINKS.x} target="_blank" rel="noopener" className="small link self-start">
+            X · {LINKS.xHandle}
+          </a>
         </div>
         <nav aria-label={c.studio} className="small flex flex-col items-start gap-2.5">
           <span className="label">{c.studio}</span>
