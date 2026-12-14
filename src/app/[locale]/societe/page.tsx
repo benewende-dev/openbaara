@@ -3,6 +3,7 @@ import Image from "next/image";
 import { PRINCIPLES, COMPANY, FOUNDER } from "@/data/studio";
 import { getVenture } from "@/data/ventures";
 import { langOf } from "@/components/site/lang";
+import { SocialLink } from "@/components/layout/SocialIcon";
 import { ContactForm } from "./ContactForm";
 
 const COPY = {
@@ -143,8 +144,8 @@ export default async function CompanyPage({
             <span className="muted">{FOUNDER.role[lang]}</span>
             {FOUNDER.bio && <p className="body">{FOUNDER.bio[lang]}</p>}
             {FOUNDER.links.length > 0 && (
-              <span className="flex gap-4">
-                {FOUNDER.links.map((l) => <a key={l.href} className="link" href={l.href} target="_blank" rel="noopener">{l.label}</a>)}
+              <span className="-ml-2 flex gap-1">
+                {FOUNDER.links.map((l) => <SocialLink key={l.href} network={l.network} href={l.href} label={l.label} />)}
               </span>
             )}
           </div>

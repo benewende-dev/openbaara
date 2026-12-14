@@ -69,10 +69,10 @@ export const FOUNDER = {
   /** Portrait à fournir (fichier dans public/, ex. "/equipe/fondateur.jpg", format 4:5). */
   photo: null as string | null,
   links: [
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/benewende-yannick-rapadamnaba-7744623b5" },
-    { label: "X", href: "https://x.com/benewendedev" },
-    { label: "GitHub", href: "https://github.com/benewende-dev" },
-  ] as { label: string; href: string }[],
+    { network: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/benewende-yannick-rapadamnaba-7744623b5" },
+    { network: "x", label: "X (@benewendedev)", href: "https://x.com/benewendedev" },
+    { network: "github", label: "GitHub (benewende-dev)", href: "https://github.com/benewende-dev" },
+  ] as { network: "x" | "linkedin" | "github"; label: string; href: string }[],
 };
 
 /**
