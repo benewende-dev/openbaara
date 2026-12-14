@@ -328,7 +328,7 @@ model Article {
   bodyFr      String // Markdown
   bodyEn      String?
   faq         Json          @default("[]") // [{ q: { fr, en }, a: { fr, en } }]
-  authorName  String        @default("Yannick Benewende Rapadamnaba")
+  authorName  String        @default("Benewende Yannick Rapadamnaba")
   publishedAt DateTime?
   createdAt   DateTime      @default(now())
   updatedAt   DateTime      @updatedAt
